@@ -19,11 +19,23 @@ abstract class ProfileResponseModel with _$ProfileResponseModel {
     int? status,
     String? message,
     String? approvalStatus,
-    ProfileData? data
+    ProfileData? data,
+    ContactSupportModel? support
   }) = _ProfileResponseModel;
 
   factory ProfileResponseModel.fromJson(Map<String, dynamic> json) =>
       _$ProfileResponseModelFromJson(json);
+}
+
+@freezed
+abstract class ContactSupportModel with _$ContactSupportModel {
+  const factory ContactSupportModel({
+    dynamic supportEmail,
+    dynamic supportNumber
+  }) = _ContactSupportModel;
+
+  factory ContactSupportModel.fromJson(Map<String, dynamic> json) =>
+      _$ContactSupportModelFromJson(json);
 }
 
 @freezed

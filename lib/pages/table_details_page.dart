@@ -78,14 +78,18 @@ class _TableDetailsPageState extends State<TableDetailsPage> {
                           seatType: tableDetails?.seatType ?? "single",
                           description: tableDetails?.description ?? "",
                           available: tableDetails?.available ?? true,
+                          vip:tableDetails?.vip ?? true,
+                          party99:tableDetails?.party99 ?? true,
                           currentImages: tableDetails?.images ?? [],
-                          onSave: (tableNumber, seatType, description, available, remainingImages, newImages) {
+                          onSave: (tableNumber, seatType, description, available,vip,party99, remainingImages, newImages) {
                             tableViewModel.updateTableDetails(
                               tableId: widget.tableId,
                               tableNumber: tableNumber,
                               seatType: seatType,
                               description: description,
                               available: available,
+                              vip: vip,
+                              party99: party99,
                               remainingImages: remainingImages,
                               newImages: newImages,
                             );

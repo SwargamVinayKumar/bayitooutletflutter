@@ -281,7 +281,7 @@ as String?,
 /// @nodoc
 mixin _$ProfileResponseModel {
 
- int? get status; String? get message; String? get approvalStatus; ProfileData? get data;
+ int? get status; String? get message; String? get approvalStatus; ProfileData? get data; ContactSupportModel? get support;
 /// Create a copy of ProfileResponseModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -294,16 +294,16 @@ $ProfileResponseModelCopyWith<ProfileResponseModel> get copyWith => _$ProfileRes
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProfileResponseModel&&(identical(other.status, status) || other.status == status)&&(identical(other.message, message) || other.message == message)&&(identical(other.approvalStatus, approvalStatus) || other.approvalStatus == approvalStatus)&&(identical(other.data, data) || other.data == data));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProfileResponseModel&&(identical(other.status, status) || other.status == status)&&(identical(other.message, message) || other.message == message)&&(identical(other.approvalStatus, approvalStatus) || other.approvalStatus == approvalStatus)&&(identical(other.data, data) || other.data == data)&&(identical(other.support, support) || other.support == support));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,status,message,approvalStatus,data);
+int get hashCode => Object.hash(runtimeType,status,message,approvalStatus,data,support);
 
 @override
 String toString() {
-  return 'ProfileResponseModel(status: $status, message: $message, approvalStatus: $approvalStatus, data: $data)';
+  return 'ProfileResponseModel(status: $status, message: $message, approvalStatus: $approvalStatus, data: $data, support: $support)';
 }
 
 
@@ -314,11 +314,11 @@ abstract mixin class $ProfileResponseModelCopyWith<$Res>  {
   factory $ProfileResponseModelCopyWith(ProfileResponseModel value, $Res Function(ProfileResponseModel) _then) = _$ProfileResponseModelCopyWithImpl;
 @useResult
 $Res call({
- int? status, String? message, String? approvalStatus, ProfileData? data
+ int? status, String? message, String? approvalStatus, ProfileData? data, ContactSupportModel? support
 });
 
 
-$ProfileDataCopyWith<$Res>? get data;
+$ProfileDataCopyWith<$Res>? get data;$ContactSupportModelCopyWith<$Res>? get support;
 
 }
 /// @nodoc
@@ -331,13 +331,14 @@ class _$ProfileResponseModelCopyWithImpl<$Res>
 
 /// Create a copy of ProfileResponseModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? status = freezed,Object? message = freezed,Object? approvalStatus = freezed,Object? data = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? status = freezed,Object? message = freezed,Object? approvalStatus = freezed,Object? data = freezed,Object? support = freezed,}) {
   return _then(_self.copyWith(
 status: freezed == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as int?,message: freezed == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
 as String?,approvalStatus: freezed == approvalStatus ? _self.approvalStatus : approvalStatus // ignore: cast_nullable_to_non_nullable
 as String?,data: freezed == data ? _self.data : data // ignore: cast_nullable_to_non_nullable
-as ProfileData?,
+as ProfileData?,support: freezed == support ? _self.support : support // ignore: cast_nullable_to_non_nullable
+as ContactSupportModel?,
   ));
 }
 /// Create a copy of ProfileResponseModel
@@ -351,6 +352,18 @@ $ProfileDataCopyWith<$Res>? get data {
 
   return $ProfileDataCopyWith<$Res>(_self.data!, (value) {
     return _then(_self.copyWith(data: value));
+  });
+}/// Create a copy of ProfileResponseModel
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$ContactSupportModelCopyWith<$Res>? get support {
+    if (_self.support == null) {
+    return null;
+  }
+
+  return $ContactSupportModelCopyWith<$Res>(_self.support!, (value) {
+    return _then(_self.copyWith(support: value));
   });
 }
 }
@@ -434,10 +447,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int? status,  String? message,  String? approvalStatus,  ProfileData? data)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int? status,  String? message,  String? approvalStatus,  ProfileData? data,  ContactSupportModel? support)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ProfileResponseModel() when $default != null:
-return $default(_that.status,_that.message,_that.approvalStatus,_that.data);case _:
+return $default(_that.status,_that.message,_that.approvalStatus,_that.data,_that.support);case _:
   return orElse();
 
 }
@@ -455,10 +468,10 @@ return $default(_that.status,_that.message,_that.approvalStatus,_that.data);case
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int? status,  String? message,  String? approvalStatus,  ProfileData? data)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int? status,  String? message,  String? approvalStatus,  ProfileData? data,  ContactSupportModel? support)  $default,) {final _that = this;
 switch (_that) {
 case _ProfileResponseModel():
-return $default(_that.status,_that.message,_that.approvalStatus,_that.data);case _:
+return $default(_that.status,_that.message,_that.approvalStatus,_that.data,_that.support);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -475,10 +488,10 @@ return $default(_that.status,_that.message,_that.approvalStatus,_that.data);case
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int? status,  String? message,  String? approvalStatus,  ProfileData? data)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int? status,  String? message,  String? approvalStatus,  ProfileData? data,  ContactSupportModel? support)?  $default,) {final _that = this;
 switch (_that) {
 case _ProfileResponseModel() when $default != null:
-return $default(_that.status,_that.message,_that.approvalStatus,_that.data);case _:
+return $default(_that.status,_that.message,_that.approvalStatus,_that.data,_that.support);case _:
   return null;
 
 }
@@ -490,13 +503,14 @@ return $default(_that.status,_that.message,_that.approvalStatus,_that.data);case
 @JsonSerializable()
 
 class _ProfileResponseModel implements ProfileResponseModel {
-  const _ProfileResponseModel({this.status, this.message, this.approvalStatus, this.data});
+  const _ProfileResponseModel({this.status, this.message, this.approvalStatus, this.data, this.support});
   factory _ProfileResponseModel.fromJson(Map<String, dynamic> json) => _$ProfileResponseModelFromJson(json);
 
 @override final  int? status;
 @override final  String? message;
 @override final  String? approvalStatus;
 @override final  ProfileData? data;
+@override final  ContactSupportModel? support;
 
 /// Create a copy of ProfileResponseModel
 /// with the given fields replaced by the non-null parameter values.
@@ -511,16 +525,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProfileResponseModel&&(identical(other.status, status) || other.status == status)&&(identical(other.message, message) || other.message == message)&&(identical(other.approvalStatus, approvalStatus) || other.approvalStatus == approvalStatus)&&(identical(other.data, data) || other.data == data));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProfileResponseModel&&(identical(other.status, status) || other.status == status)&&(identical(other.message, message) || other.message == message)&&(identical(other.approvalStatus, approvalStatus) || other.approvalStatus == approvalStatus)&&(identical(other.data, data) || other.data == data)&&(identical(other.support, support) || other.support == support));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,status,message,approvalStatus,data);
+int get hashCode => Object.hash(runtimeType,status,message,approvalStatus,data,support);
 
 @override
 String toString() {
-  return 'ProfileResponseModel(status: $status, message: $message, approvalStatus: $approvalStatus, data: $data)';
+  return 'ProfileResponseModel(status: $status, message: $message, approvalStatus: $approvalStatus, data: $data, support: $support)';
 }
 
 
@@ -531,11 +545,11 @@ abstract mixin class _$ProfileResponseModelCopyWith<$Res> implements $ProfileRes
   factory _$ProfileResponseModelCopyWith(_ProfileResponseModel value, $Res Function(_ProfileResponseModel) _then) = __$ProfileResponseModelCopyWithImpl;
 @override @useResult
 $Res call({
- int? status, String? message, String? approvalStatus, ProfileData? data
+ int? status, String? message, String? approvalStatus, ProfileData? data, ContactSupportModel? support
 });
 
 
-@override $ProfileDataCopyWith<$Res>? get data;
+@override $ProfileDataCopyWith<$Res>? get data;@override $ContactSupportModelCopyWith<$Res>? get support;
 
 }
 /// @nodoc
@@ -548,13 +562,14 @@ class __$ProfileResponseModelCopyWithImpl<$Res>
 
 /// Create a copy of ProfileResponseModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? status = freezed,Object? message = freezed,Object? approvalStatus = freezed,Object? data = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? status = freezed,Object? message = freezed,Object? approvalStatus = freezed,Object? data = freezed,Object? support = freezed,}) {
   return _then(_ProfileResponseModel(
 status: freezed == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as int?,message: freezed == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
 as String?,approvalStatus: freezed == approvalStatus ? _self.approvalStatus : approvalStatus // ignore: cast_nullable_to_non_nullable
 as String?,data: freezed == data ? _self.data : data // ignore: cast_nullable_to_non_nullable
-as ProfileData?,
+as ProfileData?,support: freezed == support ? _self.support : support // ignore: cast_nullable_to_non_nullable
+as ContactSupportModel?,
   ));
 }
 
@@ -570,7 +585,285 @@ $ProfileDataCopyWith<$Res>? get data {
   return $ProfileDataCopyWith<$Res>(_self.data!, (value) {
     return _then(_self.copyWith(data: value));
   });
+}/// Create a copy of ProfileResponseModel
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$ContactSupportModelCopyWith<$Res>? get support {
+    if (_self.support == null) {
+    return null;
+  }
+
+  return $ContactSupportModelCopyWith<$Res>(_self.support!, (value) {
+    return _then(_self.copyWith(support: value));
+  });
 }
+}
+
+
+/// @nodoc
+mixin _$ContactSupportModel {
+
+ dynamic get supportEmail; dynamic get supportNumber;
+/// Create a copy of ContactSupportModel
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ContactSupportModelCopyWith<ContactSupportModel> get copyWith => _$ContactSupportModelCopyWithImpl<ContactSupportModel>(this as ContactSupportModel, _$identity);
+
+  /// Serializes this ContactSupportModel to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ContactSupportModel&&const DeepCollectionEquality().equals(other.supportEmail, supportEmail)&&const DeepCollectionEquality().equals(other.supportNumber, supportNumber));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(supportEmail),const DeepCollectionEquality().hash(supportNumber));
+
+@override
+String toString() {
+  return 'ContactSupportModel(supportEmail: $supportEmail, supportNumber: $supportNumber)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $ContactSupportModelCopyWith<$Res>  {
+  factory $ContactSupportModelCopyWith(ContactSupportModel value, $Res Function(ContactSupportModel) _then) = _$ContactSupportModelCopyWithImpl;
+@useResult
+$Res call({
+ dynamic supportEmail, dynamic supportNumber
+});
+
+
+
+
+}
+/// @nodoc
+class _$ContactSupportModelCopyWithImpl<$Res>
+    implements $ContactSupportModelCopyWith<$Res> {
+  _$ContactSupportModelCopyWithImpl(this._self, this._then);
+
+  final ContactSupportModel _self;
+  final $Res Function(ContactSupportModel) _then;
+
+/// Create a copy of ContactSupportModel
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? supportEmail = freezed,Object? supportNumber = freezed,}) {
+  return _then(_self.copyWith(
+supportEmail: freezed == supportEmail ? _self.supportEmail : supportEmail // ignore: cast_nullable_to_non_nullable
+as dynamic,supportNumber: freezed == supportNumber ? _self.supportNumber : supportNumber // ignore: cast_nullable_to_non_nullable
+as dynamic,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [ContactSupportModel].
+extension ContactSupportModelPatterns on ContactSupportModel {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _ContactSupportModel value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _ContactSupportModel() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _ContactSupportModel value)  $default,){
+final _that = this;
+switch (_that) {
+case _ContactSupportModel():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _ContactSupportModel value)?  $default,){
+final _that = this;
+switch (_that) {
+case _ContactSupportModel() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( dynamic supportEmail,  dynamic supportNumber)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _ContactSupportModel() when $default != null:
+return $default(_that.supportEmail,_that.supportNumber);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( dynamic supportEmail,  dynamic supportNumber)  $default,) {final _that = this;
+switch (_that) {
+case _ContactSupportModel():
+return $default(_that.supportEmail,_that.supportNumber);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( dynamic supportEmail,  dynamic supportNumber)?  $default,) {final _that = this;
+switch (_that) {
+case _ContactSupportModel() when $default != null:
+return $default(_that.supportEmail,_that.supportNumber);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _ContactSupportModel implements ContactSupportModel {
+  const _ContactSupportModel({this.supportEmail, this.supportNumber});
+  factory _ContactSupportModel.fromJson(Map<String, dynamic> json) => _$ContactSupportModelFromJson(json);
+
+@override final  dynamic supportEmail;
+@override final  dynamic supportNumber;
+
+/// Create a copy of ContactSupportModel
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$ContactSupportModelCopyWith<_ContactSupportModel> get copyWith => __$ContactSupportModelCopyWithImpl<_ContactSupportModel>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$ContactSupportModelToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ContactSupportModel&&const DeepCollectionEquality().equals(other.supportEmail, supportEmail)&&const DeepCollectionEquality().equals(other.supportNumber, supportNumber));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(supportEmail),const DeepCollectionEquality().hash(supportNumber));
+
+@override
+String toString() {
+  return 'ContactSupportModel(supportEmail: $supportEmail, supportNumber: $supportNumber)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$ContactSupportModelCopyWith<$Res> implements $ContactSupportModelCopyWith<$Res> {
+  factory _$ContactSupportModelCopyWith(_ContactSupportModel value, $Res Function(_ContactSupportModel) _then) = __$ContactSupportModelCopyWithImpl;
+@override @useResult
+$Res call({
+ dynamic supportEmail, dynamic supportNumber
+});
+
+
+
+
+}
+/// @nodoc
+class __$ContactSupportModelCopyWithImpl<$Res>
+    implements _$ContactSupportModelCopyWith<$Res> {
+  __$ContactSupportModelCopyWithImpl(this._self, this._then);
+
+  final _ContactSupportModel _self;
+  final $Res Function(_ContactSupportModel) _then;
+
+/// Create a copy of ContactSupportModel
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? supportEmail = freezed,Object? supportNumber = freezed,}) {
+  return _then(_ContactSupportModel(
+supportEmail: freezed == supportEmail ? _self.supportEmail : supportEmail // ignore: cast_nullable_to_non_nullable
+as dynamic,supportNumber: freezed == supportNumber ? _self.supportNumber : supportNumber // ignore: cast_nullable_to_non_nullable
+as dynamic,
+  ));
+}
+
+
 }
 
 

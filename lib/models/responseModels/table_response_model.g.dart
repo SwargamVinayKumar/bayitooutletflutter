@@ -56,6 +56,7 @@ _TableModel _$TableModelFromJson(Map<String, dynamic> json) => _TableModel(
       ?.map((e) => AmenityModel.fromJson(e as Map<String, dynamic>))
       .toList(),
   vip: json['vip'] as bool?,
+  party99: json['party99'] as bool?,
 );
 
 Map<String, dynamic> _$TableModelToJson(_TableModel instance) =>
@@ -73,6 +74,7 @@ Map<String, dynamic> _$TableModelToJson(_TableModel instance) =>
       'updatedAt': instance.updatedAt,
       'amenities': instance.amenities,
       'vip': instance.vip,
+      'party99': instance.party99,
     };
 
 _SeatModel _$SeatModelFromJson(Map<String, dynamic> json) => _SeatModel(

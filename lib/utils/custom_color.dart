@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 class CustomColors {
   CustomColors._();
 
+  static const Color white = Color(0xFFFFFFFF);
   static const Color primary =  Color(0xFFFFFFFF);
   static const Color secondary =  Color(0xff023122);
   static const Color textColor = Color(0xFF202920);

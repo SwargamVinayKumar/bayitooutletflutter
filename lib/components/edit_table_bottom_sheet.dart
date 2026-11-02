@@ -13,6 +13,8 @@ class EditTableBottomSheet extends StatefulWidget {
   final String seatType;
   final String description;
   final bool available;
+  final bool vip;
+  final bool party99;
   final List<String> currentImages;
   final TableViewModel tableViewModel;
 
@@ -21,6 +23,8 @@ class EditTableBottomSheet extends StatefulWidget {
     String seatType,
     String description,
     bool available,
+    bool vip,
+    bool party99,
     List<String> remainingImages,
     List<File> newImages,
   ) onSave;
@@ -31,6 +35,8 @@ class EditTableBottomSheet extends StatefulWidget {
     required this.seatType,
     required this.description,
     required this.available,
+    required this.vip,
+    required this.party99,
     required this.currentImages,
     required this.onSave, required this.tableViewModel,
   });
@@ -44,6 +50,8 @@ class _EditTableBottomSheetState extends State<EditTableBottomSheet> {
   late TextEditingController descriptionController;
   late String selectedSeatType;
   late bool available;
+  late bool vip;
+  late bool party99;
   late List<String> remainingImages;
   List<File> newImages = [];
   final ImagePicker _picker = ImagePicker();
@@ -55,6 +63,7 @@ class _EditTableBottomSheetState extends State<EditTableBottomSheet> {
     descriptionController = TextEditingController(text: widget.description);
     selectedSeatType = widget.seatType;
     available = widget.available;
+    vip = widget.vip;
     remainingImages = List.from(widget.currentImages);
   }
 
@@ -123,12 +132,59 @@ class _EditTableBottomSheetState extends State<EditTableBottomSheet> {
                   borderRadius: BorderRadius.circular(12),
                 ),
               ),
-              items: const [
-                DropdownMenuItem(value: "single", child: Text("Single")),
-                DropdownMenuItem(value: "double", child: Text("Double")),
-                DropdownMenuItem(value: "family", child: Text("Family")),
-                DropdownMenuItem(value: "outdoor", child: Text("Outdoor")),
-              ],
+
+        
+             items: const [
+  DropdownMenuItem(
+    value: "Corner",
+    child: Text("Corner Table"),
+  ),
+  DropdownMenuItem(
+    value: "Middle",
+    child: Text("Middle Table"),
+  ),
+  DropdownMenuItem(
+    value: "Ventilation",
+    child: Text("Ventilation Table"),
+  ),
+  DropdownMenuItem(
+    value: "Stress Free",
+    child: Text("Stress Free Table"),
+  ),
+  DropdownMenuItem(
+    value: "Luxury",
+    child: Text("Luxury Table"),
+  ),
+  DropdownMenuItem(
+    value: "Family",
+    child: Text("Family Table"),
+  ),
+  DropdownMenuItem(
+    value: "Photography",
+    child: Text("Photography Table"),
+  ),
+  DropdownMenuItem(
+    value: "Work",
+    child: Text("Work Table"),
+  ),
+  DropdownMenuItem(
+    value: "Business",
+    child: Text("Business Table"),
+  ),
+  DropdownMenuItem(
+    value: "Study",
+    child: Text("Study Table"),
+  ),
+  DropdownMenuItem(
+    value: "Sofa Type",
+    child: Text("Sofa Type Table"),
+  ),
+  DropdownMenuItem(
+    value: "Date & Couple",
+    child: Text("Date & Couple Table"),
+  ),
+],
+
               onChanged: (value) {
                 setState(() {
                   selectedSeatType = value!;
@@ -163,6 +219,28 @@ class _EditTableBottomSheetState extends State<EditTableBottomSheet> {
                   onChanged: (value) {
                     setState(() {
                       available = value;
+                    });
+                  },
+                ),
+              ],
+            ),
+            const SizedBox(height: 20),
+            Row(
+              children: [
+                const Expanded(
+                  child: Text(
+                    "VIP Table",
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+                CustomSwitchComponent(
+                  value: vip,
+                  onChanged: (value) {
+                    setState(() {
+                      vip = value;
                     });
                   },
                 ),
@@ -256,6 +334,8 @@ class _EditTableBottomSheetState extends State<EditTableBottomSheet> {
                   selectedSeatType,
                   descriptionController.text,
                   available,
+                  vip,
+                  party99,
                   remainingImages,
                   newImages,
                 );

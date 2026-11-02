@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$CreateTableRequestModel {
 
- String? get tableNumber; String? get seatType; List<String>? get images; int? get seatCapacity; String? get description; List<String>? get amenities; List<SeatRequestModel>? get seats; bool? get vip;
+ String? get tableNumber; String? get seatType; List<String>? get images; int? get seatCapacity; String? get description; List<String>? get amenities; List<SeatRequestModel>? get seats; bool? get vip; bool? get party99;
 /// Create a copy of CreateTableRequestModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $CreateTableRequestModelCopyWith<CreateTableRequestModel> get copyWith => _$Crea
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CreateTableRequestModel&&(identical(other.tableNumber, tableNumber) || other.tableNumber == tableNumber)&&(identical(other.seatType, seatType) || other.seatType == seatType)&&const DeepCollectionEquality().equals(other.images, images)&&(identical(other.seatCapacity, seatCapacity) || other.seatCapacity == seatCapacity)&&(identical(other.description, description) || other.description == description)&&const DeepCollectionEquality().equals(other.amenities, amenities)&&const DeepCollectionEquality().equals(other.seats, seats)&&(identical(other.vip, vip) || other.vip == vip));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CreateTableRequestModel&&(identical(other.tableNumber, tableNumber) || other.tableNumber == tableNumber)&&(identical(other.seatType, seatType) || other.seatType == seatType)&&const DeepCollectionEquality().equals(other.images, images)&&(identical(other.seatCapacity, seatCapacity) || other.seatCapacity == seatCapacity)&&(identical(other.description, description) || other.description == description)&&const DeepCollectionEquality().equals(other.amenities, amenities)&&const DeepCollectionEquality().equals(other.seats, seats)&&(identical(other.vip, vip) || other.vip == vip)&&(identical(other.party99, party99) || other.party99 == party99));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,tableNumber,seatType,const DeepCollectionEquality().hash(images),seatCapacity,description,const DeepCollectionEquality().hash(amenities),const DeepCollectionEquality().hash(seats),vip);
+int get hashCode => Object.hash(runtimeType,tableNumber,seatType,const DeepCollectionEquality().hash(images),seatCapacity,description,const DeepCollectionEquality().hash(amenities),const DeepCollectionEquality().hash(seats),vip,party99);
 
 @override
 String toString() {
-  return 'CreateTableRequestModel(tableNumber: $tableNumber, seatType: $seatType, images: $images, seatCapacity: $seatCapacity, description: $description, amenities: $amenities, seats: $seats, vip: $vip)';
+  return 'CreateTableRequestModel(tableNumber: $tableNumber, seatType: $seatType, images: $images, seatCapacity: $seatCapacity, description: $description, amenities: $amenities, seats: $seats, vip: $vip, party99: $party99)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $CreateTableRequestModelCopyWith<$Res>  {
   factory $CreateTableRequestModelCopyWith(CreateTableRequestModel value, $Res Function(CreateTableRequestModel) _then) = _$CreateTableRequestModelCopyWithImpl;
 @useResult
 $Res call({
- String? tableNumber, String? seatType, List<String>? images, int? seatCapacity, String? description, List<String>? amenities, List<SeatRequestModel>? seats, bool? vip
+ String? tableNumber, String? seatType, List<String>? images, int? seatCapacity, String? description, List<String>? amenities, List<SeatRequestModel>? seats, bool? vip, bool? party99
 });
 
 
@@ -65,7 +65,7 @@ class _$CreateTableRequestModelCopyWithImpl<$Res>
 
 /// Create a copy of CreateTableRequestModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? tableNumber = freezed,Object? seatType = freezed,Object? images = freezed,Object? seatCapacity = freezed,Object? description = freezed,Object? amenities = freezed,Object? seats = freezed,Object? vip = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? tableNumber = freezed,Object? seatType = freezed,Object? images = freezed,Object? seatCapacity = freezed,Object? description = freezed,Object? amenities = freezed,Object? seats = freezed,Object? vip = freezed,Object? party99 = freezed,}) {
   return _then(_self.copyWith(
 tableNumber: freezed == tableNumber ? _self.tableNumber : tableNumber // ignore: cast_nullable_to_non_nullable
 as String?,seatType: freezed == seatType ? _self.seatType : seatType // ignore: cast_nullable_to_non_nullable
@@ -75,6 +75,7 @@ as int?,description: freezed == description ? _self.description : description //
 as String?,amenities: freezed == amenities ? _self.amenities : amenities // ignore: cast_nullable_to_non_nullable
 as List<String>?,seats: freezed == seats ? _self.seats : seats // ignore: cast_nullable_to_non_nullable
 as List<SeatRequestModel>?,vip: freezed == vip ? _self.vip : vip // ignore: cast_nullable_to_non_nullable
+as bool?,party99: freezed == party99 ? _self.party99 : party99 // ignore: cast_nullable_to_non_nullable
 as bool?,
   ));
 }
@@ -160,10 +161,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? tableNumber,  String? seatType,  List<String>? images,  int? seatCapacity,  String? description,  List<String>? amenities,  List<SeatRequestModel>? seats,  bool? vip)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? tableNumber,  String? seatType,  List<String>? images,  int? seatCapacity,  String? description,  List<String>? amenities,  List<SeatRequestModel>? seats,  bool? vip,  bool? party99)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CreateTableRequestModel() when $default != null:
-return $default(_that.tableNumber,_that.seatType,_that.images,_that.seatCapacity,_that.description,_that.amenities,_that.seats,_that.vip);case _:
+return $default(_that.tableNumber,_that.seatType,_that.images,_that.seatCapacity,_that.description,_that.amenities,_that.seats,_that.vip,_that.party99);case _:
   return orElse();
 
 }
@@ -181,10 +182,10 @@ return $default(_that.tableNumber,_that.seatType,_that.images,_that.seatCapacity
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? tableNumber,  String? seatType,  List<String>? images,  int? seatCapacity,  String? description,  List<String>? amenities,  List<SeatRequestModel>? seats,  bool? vip)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? tableNumber,  String? seatType,  List<String>? images,  int? seatCapacity,  String? description,  List<String>? amenities,  List<SeatRequestModel>? seats,  bool? vip,  bool? party99)  $default,) {final _that = this;
 switch (_that) {
 case _CreateTableRequestModel():
-return $default(_that.tableNumber,_that.seatType,_that.images,_that.seatCapacity,_that.description,_that.amenities,_that.seats,_that.vip);case _:
+return $default(_that.tableNumber,_that.seatType,_that.images,_that.seatCapacity,_that.description,_that.amenities,_that.seats,_that.vip,_that.party99);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -201,10 +202,10 @@ return $default(_that.tableNumber,_that.seatType,_that.images,_that.seatCapacity
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? tableNumber,  String? seatType,  List<String>? images,  int? seatCapacity,  String? description,  List<String>? amenities,  List<SeatRequestModel>? seats,  bool? vip)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? tableNumber,  String? seatType,  List<String>? images,  int? seatCapacity,  String? description,  List<String>? amenities,  List<SeatRequestModel>? seats,  bool? vip,  bool? party99)?  $default,) {final _that = this;
 switch (_that) {
 case _CreateTableRequestModel() when $default != null:
-return $default(_that.tableNumber,_that.seatType,_that.images,_that.seatCapacity,_that.description,_that.amenities,_that.seats,_that.vip);case _:
+return $default(_that.tableNumber,_that.seatType,_that.images,_that.seatCapacity,_that.description,_that.amenities,_that.seats,_that.vip,_that.party99);case _:
   return null;
 
 }
@@ -216,7 +217,7 @@ return $default(_that.tableNumber,_that.seatType,_that.images,_that.seatCapacity
 @JsonSerializable()
 
 class _CreateTableRequestModel implements CreateTableRequestModel {
-  const _CreateTableRequestModel({this.tableNumber, this.seatType, final  List<String>? images, this.seatCapacity, this.description, final  List<String>? amenities, final  List<SeatRequestModel>? seats, this.vip}): _images = images,_amenities = amenities,_seats = seats;
+  const _CreateTableRequestModel({this.tableNumber, this.seatType, final  List<String>? images, this.seatCapacity, this.description, final  List<String>? amenities, final  List<SeatRequestModel>? seats, this.vip, this.party99}): _images = images,_amenities = amenities,_seats = seats;
   factory _CreateTableRequestModel.fromJson(Map<String, dynamic> json) => _$CreateTableRequestModelFromJson(json);
 
 @override final  String? tableNumber;
@@ -251,6 +252,7 @@ class _CreateTableRequestModel implements CreateTableRequestModel {
 }
 
 @override final  bool? vip;
+@override final  bool? party99;
 
 /// Create a copy of CreateTableRequestModel
 /// with the given fields replaced by the non-null parameter values.
@@ -265,16 +267,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CreateTableRequestModel&&(identical(other.tableNumber, tableNumber) || other.tableNumber == tableNumber)&&(identical(other.seatType, seatType) || other.seatType == seatType)&&const DeepCollectionEquality().equals(other._images, _images)&&(identical(other.seatCapacity, seatCapacity) || other.seatCapacity == seatCapacity)&&(identical(other.description, description) || other.description == description)&&const DeepCollectionEquality().equals(other._amenities, _amenities)&&const DeepCollectionEquality().equals(other._seats, _seats)&&(identical(other.vip, vip) || other.vip == vip));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CreateTableRequestModel&&(identical(other.tableNumber, tableNumber) || other.tableNumber == tableNumber)&&(identical(other.seatType, seatType) || other.seatType == seatType)&&const DeepCollectionEquality().equals(other._images, _images)&&(identical(other.seatCapacity, seatCapacity) || other.seatCapacity == seatCapacity)&&(identical(other.description, description) || other.description == description)&&const DeepCollectionEquality().equals(other._amenities, _amenities)&&const DeepCollectionEquality().equals(other._seats, _seats)&&(identical(other.vip, vip) || other.vip == vip)&&(identical(other.party99, party99) || other.party99 == party99));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,tableNumber,seatType,const DeepCollectionEquality().hash(_images),seatCapacity,description,const DeepCollectionEquality().hash(_amenities),const DeepCollectionEquality().hash(_seats),vip);
+int get hashCode => Object.hash(runtimeType,tableNumber,seatType,const DeepCollectionEquality().hash(_images),seatCapacity,description,const DeepCollectionEquality().hash(_amenities),const DeepCollectionEquality().hash(_seats),vip,party99);
 
 @override
 String toString() {
-  return 'CreateTableRequestModel(tableNumber: $tableNumber, seatType: $seatType, images: $images, seatCapacity: $seatCapacity, description: $description, amenities: $amenities, seats: $seats, vip: $vip)';
+  return 'CreateTableRequestModel(tableNumber: $tableNumber, seatType: $seatType, images: $images, seatCapacity: $seatCapacity, description: $description, amenities: $amenities, seats: $seats, vip: $vip, party99: $party99)';
 }
 
 
@@ -285,7 +287,7 @@ abstract mixin class _$CreateTableRequestModelCopyWith<$Res> implements $CreateT
   factory _$CreateTableRequestModelCopyWith(_CreateTableRequestModel value, $Res Function(_CreateTableRequestModel) _then) = __$CreateTableRequestModelCopyWithImpl;
 @override @useResult
 $Res call({
- String? tableNumber, String? seatType, List<String>? images, int? seatCapacity, String? description, List<String>? amenities, List<SeatRequestModel>? seats, bool? vip
+ String? tableNumber, String? seatType, List<String>? images, int? seatCapacity, String? description, List<String>? amenities, List<SeatRequestModel>? seats, bool? vip, bool? party99
 });
 
 
@@ -302,7 +304,7 @@ class __$CreateTableRequestModelCopyWithImpl<$Res>
 
 /// Create a copy of CreateTableRequestModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? tableNumber = freezed,Object? seatType = freezed,Object? images = freezed,Object? seatCapacity = freezed,Object? description = freezed,Object? amenities = freezed,Object? seats = freezed,Object? vip = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? tableNumber = freezed,Object? seatType = freezed,Object? images = freezed,Object? seatCapacity = freezed,Object? description = freezed,Object? amenities = freezed,Object? seats = freezed,Object? vip = freezed,Object? party99 = freezed,}) {
   return _then(_CreateTableRequestModel(
 tableNumber: freezed == tableNumber ? _self.tableNumber : tableNumber // ignore: cast_nullable_to_non_nullable
 as String?,seatType: freezed == seatType ? _self.seatType : seatType // ignore: cast_nullable_to_non_nullable
@@ -312,6 +314,7 @@ as int?,description: freezed == description ? _self.description : description //
 as String?,amenities: freezed == amenities ? _self._amenities : amenities // ignore: cast_nullable_to_non_nullable
 as List<String>?,seats: freezed == seats ? _self._seats : seats // ignore: cast_nullable_to_non_nullable
 as List<SeatRequestModel>?,vip: freezed == vip ? _self.vip : vip // ignore: cast_nullable_to_non_nullable
+as bool?,party99: freezed == party99 ? _self.party99 : party99 // ignore: cast_nullable_to_non_nullable
 as bool?,
   ));
 }

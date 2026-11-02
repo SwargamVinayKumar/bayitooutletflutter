@@ -26,6 +26,9 @@ _ProfileResponseModel _$ProfileResponseModelFromJson(
   data: json['data'] == null
       ? null
       : ProfileData.fromJson(json['data'] as Map<String, dynamic>),
+  support: json['support'] == null
+      ? null
+      : ContactSupportModel.fromJson(json['support'] as Map<String, dynamic>),
 );
 
 Map<String, dynamic> _$ProfileResponseModelToJson(
@@ -35,6 +38,20 @@ Map<String, dynamic> _$ProfileResponseModelToJson(
   'message': instance.message,
   'approvalStatus': instance.approvalStatus,
   'data': instance.data,
+  'support': instance.support,
+};
+
+_ContactSupportModel _$ContactSupportModelFromJson(Map<String, dynamic> json) =>
+    _ContactSupportModel(
+      supportEmail: json['supportEmail'],
+      supportNumber: json['supportNumber'],
+    );
+
+Map<String, dynamic> _$ContactSupportModelToJson(
+  _ContactSupportModel instance,
+) => <String, dynamic>{
+  'supportEmail': instance.supportEmail,
+  'supportNumber': instance.supportNumber,
 };
 
 _SignInResponseModel _$SignInResponseModelFromJson(Map<String, dynamic> json) =>

@@ -2,6 +2,11 @@ import 'package:bayitooutlet/components/custom_gradient_button.dart';
 import 'package:bayitooutlet/pages/change_password_page.dart';
 import 'package:bayitooutlet/pages/money_withdraw_page.dart';
 import 'package:bayitooutlet/pages/opening_hours_page.dart';
+import 'package:bayitooutlet/pages/privacy_security_page.dart';
+import 'package:bayitooutlet/models/responseModels/auth_response_model.dart';
+
+import 'package:bayitooutlet/pages/support_page.dart';
+
 import 'package:bayitooutlet/pages/profile_edit_page.dart';
 import 'package:bayitooutlet/pages/sign_in_page.dart';
 import 'package:bayitooutlet/pages/transactions_page.dart';
@@ -80,6 +85,23 @@ class ProfilePage extends StatelessWidget {
                             title: "Restaurant Details",
                             onTap: () {
                               Get.to(() => ProfileEditPage(profileData: profile));
+                            },
+                          ),
+                          const SizedBox(height: 10),
+                          ProfileItemComponent(
+                            icon: Icons.delete,
+                            title: "Delete Account",
+                            onTap: () {
+                              final supportData = (response as ProfileResponseModel).support;
+                              Get.to(() => SupportPage(supportData: supportData));
+                            },
+                          ),
+                          const SizedBox(height: 10),
+                          ProfileItemComponent(
+                            icon: Icons.security_outlined,
+                            title: "Privacy & Security",
+                            onTap: () {
+                              Get.to(() => const PrivacySecurityPage());
                             },
                           ),
                           const SizedBox(height: 10),

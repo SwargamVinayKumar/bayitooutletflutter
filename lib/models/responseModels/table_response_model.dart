@@ -42,7 +42,8 @@ abstract class TableModel with _$TableModel {
     String? createdAt,
     String? updatedAt,
     List<AmenityModel>? amenities,
-    bool? vip
+    bool? vip,
+    bool? party99
   }) = _TableModel;
 
   factory TableModel.fromJson(Map<String, dynamic> json) =>

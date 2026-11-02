@@ -21,6 +21,7 @@ _CreateTableRequestModel _$CreateTableRequestModelFromJson(
       ?.map((e) => SeatRequestModel.fromJson(e as Map<String, dynamic>))
       .toList(),
   vip: json['vip'] as bool?,
+  party99: json['party99'] as bool?,
 );
 
 Map<String, dynamic> _$CreateTableRequestModelToJson(
@@ -34,6 +35,7 @@ Map<String, dynamic> _$CreateTableRequestModelToJson(
   'amenities': instance.amenities,
   'seats': instance.seats,
   'vip': instance.vip,
+  'party99': instance.party99,
 };
 
 _SeatRequestModel _$SeatRequestModelFromJson(

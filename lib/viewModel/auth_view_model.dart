@@ -145,8 +145,6 @@ class AuthViewModel extends GetxController {
   }
 
 
-
-
   Future<void> validateVersion(ValidateVersionRequestModel request) async {
     try {
       validaVersionObserver.value = const ApiResult.loading();

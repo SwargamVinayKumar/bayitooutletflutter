@@ -85,6 +85,7 @@ class _CreateTablePageState extends State<CreateTablePage> {
       "value":"Date & Couple",
       "icon": Icons.deck_outlined,
     },
+    {"title": "SocialMedia Table", "value": "SocialMedia", "icon": Icons.deck_outlined},
   ];
 
   @override
@@ -93,6 +94,7 @@ class _CreateTablePageState extends State<CreateTablePage> {
       onInit: (){
         tableViewModel.selectedAmenities.clear();
         tableViewModel.vip.value = false;
+        tableViewModel.party99.value = false;
       },
       child: Scaffold(
         backgroundColor: const Color(0xffF8F8F8),
@@ -163,6 +165,20 @@ class _CreateTablePageState extends State<CreateTablePage> {
                     tableViewModel.vip.value = !tableViewModel.vip.value;
                   },
                     child: Container(width: 120,height: 70,decoration: BoxDecoration(borderRadius: BorderRadius.circular(20),color: tableViewModel.vip.value == true ? CustomColors.secondary : CustomColors.primary),child: Center(child: Image.asset("assets/images/VIP.png",width: 100,height: 50,)),))),
+                const SizedBox(height: 12),
+                const Text(
+                  "Party99 Table",
+                  style: TextStyle(
+                    fontWeight: FontWeight.w600,
+                    fontSize: 14,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Obx(() => InkWell(
+                    onTap: (){
+                      tableViewModel.party99.value = !tableViewModel.party99.value;
+                    },
+                    child: Container(width: 120,height: 70,decoration: BoxDecoration(borderRadius: BorderRadius.circular(20),color: tableViewModel.party99.value == true ? CustomColors.secondary : CustomColors.primary),child: Center(child: Image.asset("assets/images/PARTY99.png",width: 100,height: 50,)),))),
                 const SizedBox(height: 12),
                 const Text(
                   "Category",

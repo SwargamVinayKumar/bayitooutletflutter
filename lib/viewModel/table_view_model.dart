@@ -29,6 +29,7 @@ class TableViewModel extends GetxController {
   final descriptionController = TextEditingController();
   final selectedCategory = "Corner".obs;
   final vip = false.obs;
+  final party99 = false.obs;
   final seatCount = 1.obs;
   final seats = <SeatRequestModel>[].obs;
   
@@ -144,7 +145,7 @@ class TableViewModel extends GetxController {
         description:descriptionController.text,
         amenities: selectedAmenities.toList(),
         seats: finalSeats,
-        vip: vip.value
+        vip: vip.value, party99: party99.value
       );
 
 
@@ -179,6 +180,8 @@ class TableViewModel extends GetxController {
     required String seatType,
     required String description,
     required bool available,
+    required bool vip,
+    required bool party99,
     required List<String> remainingImages,
     required List<File> newImages,
   }) async {
@@ -205,6 +208,8 @@ class TableViewModel extends GetxController {
           "images": uploadedUrls,
           "description": description,
           "available": available,
+          "vip":vip,
+          "party99":party99
         },
       );
 
