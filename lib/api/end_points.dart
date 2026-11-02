@@ -3,6 +3,7 @@ class EndPoints {
 
   static const validateVersion = "validateVersion";
   static const signIn = "signIn";
+  static const sendOtp = "sendOtp";
   static const signUp = "signUp";
   static const verifyOtp = "verifyOtp";
   static const registerOutlet = "registerOutlet";

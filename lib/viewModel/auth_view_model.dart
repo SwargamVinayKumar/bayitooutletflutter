@@ -191,16 +191,15 @@ class AuthViewModel extends GetxController {
     }
   }
 
-
   Future<void> signIn() async {
     try {
       signInObserver.value = ApiResult.loading();
       final version = await AuthUtils.getAppVersion();
       final deviceDetails = await AuthUtils.getDeviceDetails();
       final request = SignInRequestModel(
-        key: emailMobileController.text,
-        password: signInPasswordController.text, version:version,
-        deviceDetails:deviceDetails
+          key: emailMobileController.text,
+          password: signInPasswordController.text, version:version,
+          deviceDetails:deviceDetails
       );
       final response = await apiProvider.post(EndPoints.signIn, request.toJson());
       final body = response.body;
@@ -214,6 +213,28 @@ class AuthViewModel extends GetxController {
           preferenceManager.setValue("token", data.data?.token ?? "");
           signInObserver.value = ApiResult.success(data);
           AuthUtils.navigateFromPageName(page);
+        } else {
+          signInObserver.value = ApiResult.error(data.message ?? "");
+          Get.showCustomSnackBar(title: 'Failed', message: data.message ?? '');
+        }
+      } else {
+        signInObserver.value = ApiResult.error("Something went wrong");
+      }
+    } catch (e) {
+      signInObserver.value = ApiResult.error(e.toString());
+    }
+  }
+
+  Future<void> sendOtp(dynamic mobile) async {
+    try {
+      signInObserver.value = ApiResult.loading();
+
+      final response = await apiProvider.post(EndPoints.sendOtp, {"mobile":mobile});
+      final body = response.body;
+      if (response.isOk && body != null) {
+        final data = SignInResponseModel.fromJson(body);
+        if (data.status == 1) {
+          signInObserver.value = ApiResult.success(data);
         } else {
           signInObserver.value = ApiResult.error(data.message ?? "");
           Get.showCustomSnackBar(title: 'Failed', message: data.message ?? '');
