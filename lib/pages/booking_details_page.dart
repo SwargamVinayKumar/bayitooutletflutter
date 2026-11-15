@@ -106,6 +106,12 @@ class BookingDetailsPage extends StatelessWidget {
                                 ),
                                 const Divider(height: 1),
                                 BookingDetailItem(
+                                  icon: Icons.chair_outlined,
+                                  title: "Seats",
+                                  value: _getSeatDisplay(booking),
+                                ),
+                                const Divider(height: 1),
+                                BookingDetailItem(
                                   icon: Icons.verified_outlined,
                                   title: "Status",
                                   value: booking.status?.capitalizeFirst ?? "",
@@ -316,6 +322,22 @@ class BookingDetailsPage extends StatelessWidget {
   String _getMonth(int month) {
     const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     return months[month - 1];
+  }
+
+  String _getSeatDisplay(BookingModel booking) {
+    final seatIds = booking.seatIds;
+    final tableSeats = booking.tableId?.seats ?? [];
+    if (seatIds != null && seatIds.isNotEmpty) {
+      final seatNumbers = seatIds.map((sid) {
+        final seat = tableSeats.firstWhereOrNull((s) => s.id == sid.toString());
+        return seat?.seatNumber ?? sid.toString();
+      }).toList();
+      return seatNumbers.join(', ');
+    } else if (booking.seatId != null && booking.seatId!.isNotEmpty) {
+      final seat = tableSeats.firstWhereOrNull((s) => s.id == booking.seatId);
+      return seat?.seatNumber ?? booking.seatId!;
+    }
+    return 'N/A';
   }
 
   Color _getStatusColor(String? status) {

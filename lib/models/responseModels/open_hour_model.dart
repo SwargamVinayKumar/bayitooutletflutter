@@ -36,8 +36,8 @@ abstract class DaySlotModel with _$DaySlotModel {
   const factory DaySlotModel({
     String? day,
     bool? status,
-    String? startTime,
-    String? endTime,
+    dynamic startTime,
+    dynamic endTime,
   }) = _DaySlotModel;
 
   factory DaySlotModel.fromJson(

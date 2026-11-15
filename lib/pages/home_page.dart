@@ -226,6 +226,7 @@ class _HomePageState extends State<HomePage> {
                             final table = tables[index];
                             return TableItem(
                               vip: table.vip ?? false,
+                              party99: table.party99 ?? false,
                               tableNumber: table.tableNumber ?? "Table",
                               seats: "${table.seatCapacity ?? 0} Seats",
                               images: table.images ?? [],

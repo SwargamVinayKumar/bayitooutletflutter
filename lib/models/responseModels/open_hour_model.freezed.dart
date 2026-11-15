@@ -582,7 +582,7 @@ as List<DaySlotModel>?,
 /// @nodoc
 mixin _$DaySlotModel {
 
- String? get day; bool? get status; String? get startTime; String? get endTime;
+ String? get day; bool? get status; dynamic get startTime; dynamic get endTime;
 /// Create a copy of DaySlotModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -595,12 +595,12 @@ $DaySlotModelCopyWith<DaySlotModel> get copyWith => _$DaySlotModelCopyWithImpl<D
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is DaySlotModel&&(identical(other.day, day) || other.day == day)&&(identical(other.status, status) || other.status == status)&&(identical(other.startTime, startTime) || other.startTime == startTime)&&(identical(other.endTime, endTime) || other.endTime == endTime));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DaySlotModel&&(identical(other.day, day) || other.day == day)&&(identical(other.status, status) || other.status == status)&&const DeepCollectionEquality().equals(other.startTime, startTime)&&const DeepCollectionEquality().equals(other.endTime, endTime));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,day,status,startTime,endTime);
+int get hashCode => Object.hash(runtimeType,day,status,const DeepCollectionEquality().hash(startTime),const DeepCollectionEquality().hash(endTime));
 
 @override
 String toString() {
@@ -615,7 +615,7 @@ abstract mixin class $DaySlotModelCopyWith<$Res>  {
   factory $DaySlotModelCopyWith(DaySlotModel value, $Res Function(DaySlotModel) _then) = _$DaySlotModelCopyWithImpl;
 @useResult
 $Res call({
- String? day, bool? status, String? startTime, String? endTime
+ String? day, bool? status, dynamic startTime, dynamic endTime
 });
 
 
@@ -637,8 +637,8 @@ class _$DaySlotModelCopyWithImpl<$Res>
 day: freezed == day ? _self.day : day // ignore: cast_nullable_to_non_nullable
 as String?,status: freezed == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as bool?,startTime: freezed == startTime ? _self.startTime : startTime // ignore: cast_nullable_to_non_nullable
-as String?,endTime: freezed == endTime ? _self.endTime : endTime // ignore: cast_nullable_to_non_nullable
-as String?,
+as dynamic,endTime: freezed == endTime ? _self.endTime : endTime // ignore: cast_nullable_to_non_nullable
+as dynamic,
   ));
 }
 
@@ -723,7 +723,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? day,  bool? status,  String? startTime,  String? endTime)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? day,  bool? status,  dynamic startTime,  dynamic endTime)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _DaySlotModel() when $default != null:
 return $default(_that.day,_that.status,_that.startTime,_that.endTime);case _:
@@ -744,7 +744,7 @@ return $default(_that.day,_that.status,_that.startTime,_that.endTime);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? day,  bool? status,  String? startTime,  String? endTime)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? day,  bool? status,  dynamic startTime,  dynamic endTime)  $default,) {final _that = this;
 switch (_that) {
 case _DaySlotModel():
 return $default(_that.day,_that.status,_that.startTime,_that.endTime);case _:
@@ -764,7 +764,7 @@ return $default(_that.day,_that.status,_that.startTime,_that.endTime);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? day,  bool? status,  String? startTime,  String? endTime)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? day,  bool? status,  dynamic startTime,  dynamic endTime)?  $default,) {final _that = this;
 switch (_that) {
 case _DaySlotModel() when $default != null:
 return $default(_that.day,_that.status,_that.startTime,_that.endTime);case _:
@@ -784,8 +784,8 @@ class _DaySlotModel implements DaySlotModel {
 
 @override final  String? day;
 @override final  bool? status;
-@override final  String? startTime;
-@override final  String? endTime;
+@override final  dynamic startTime;
+@override final  dynamic endTime;
 
 /// Create a copy of DaySlotModel
 /// with the given fields replaced by the non-null parameter values.
@@ -800,12 +800,12 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _DaySlotModel&&(identical(other.day, day) || other.day == day)&&(identical(other.status, status) || other.status == status)&&(identical(other.startTime, startTime) || other.startTime == startTime)&&(identical(other.endTime, endTime) || other.endTime == endTime));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _DaySlotModel&&(identical(other.day, day) || other.day == day)&&(identical(other.status, status) || other.status == status)&&const DeepCollectionEquality().equals(other.startTime, startTime)&&const DeepCollectionEquality().equals(other.endTime, endTime));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,day,status,startTime,endTime);
+int get hashCode => Object.hash(runtimeType,day,status,const DeepCollectionEquality().hash(startTime),const DeepCollectionEquality().hash(endTime));
 
 @override
 String toString() {
@@ -820,7 +820,7 @@ abstract mixin class _$DaySlotModelCopyWith<$Res> implements $DaySlotModelCopyWi
   factory _$DaySlotModelCopyWith(_DaySlotModel value, $Res Function(_DaySlotModel) _then) = __$DaySlotModelCopyWithImpl;
 @override @useResult
 $Res call({
- String? day, bool? status, String? startTime, String? endTime
+ String? day, bool? status, dynamic startTime, dynamic endTime
 });
 
 
@@ -842,8 +842,8 @@ class __$DaySlotModelCopyWithImpl<$Res>
 day: freezed == day ? _self.day : day // ignore: cast_nullable_to_non_nullable
 as String?,status: freezed == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as bool?,startTime: freezed == startTime ? _self.startTime : startTime // ignore: cast_nullable_to_non_nullable
-as String?,endTime: freezed == endTime ? _self.endTime : endTime // ignore: cast_nullable_to_non_nullable
-as String?,
+as dynamic,endTime: freezed == endTime ? _self.endTime : endTime // ignore: cast_nullable_to_non_nullable
+as dynamic,
   ));
 }
 

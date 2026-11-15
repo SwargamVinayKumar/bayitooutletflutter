@@ -128,7 +128,7 @@ class _BookingPageState extends State<BookingPage> {
                                 statusColor: _getStatusColor(booking.status),
                                 statusBackground: _getStatusColor(booking.status).withOpacity(0.1),
                                 table: booking.tableId?.tableNumber ?? "N/A",
-                                guests: "N/A", // seatCapacity not in BookingModel directly
+                                guests: _getGuestsDisplay(booking),
                                 time: booking.checkIn ?? "",
                                 date: booking.checkIn ?? "",
                                 onCall: () {},
@@ -164,6 +164,16 @@ class _BookingPageState extends State<BookingPage> {
     if (selectedTab == 0) return bookingViewModel.upcomingObserver;
     if (selectedTab == 1) return bookingViewModel.completedObserver;
     return bookingViewModel.cancelledObserver;
+  }
+
+  String _getGuestsDisplay(BookingModel booking) {
+    final seatIds = booking.seatIds;
+    if (seatIds != null && seatIds.isNotEmpty) {
+      return "${seatIds.length} Seats";
+    } else if (booking.seatId != null && booking.seatId!.isNotEmpty) {
+      return "1 Seat";
+    }
+    return "N/A";
   }
 
   Color _getStatusColor(String? status) {

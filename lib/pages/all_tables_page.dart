@@ -151,6 +151,7 @@ class _AllTablesPageState extends State<AllTablesPage> {
                                 padding: const EdgeInsets.only(bottom: 10),
                                 child: TableItem(
                                   vip:table.vip ?? false,
+                                  party99:table.party99 ?? false,
                                   tableNumber: table.tableNumber ?? "",
                                   seats: "${table.seatCapacity ?? 0} Seats",
                                   images: table.images ?? [],

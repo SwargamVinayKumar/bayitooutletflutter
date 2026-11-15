@@ -44,8 +44,8 @@ _DaySlotModel _$DaySlotModelFromJson(Map<String, dynamic> json) =>
     _DaySlotModel(
       day: json['day'] as String?,
       status: json['status'] as bool?,
-      startTime: json['startTime'] as String?,
-      endTime: json['endTime'] as String?,
+      startTime: json['startTime'],
+      endTime: json['endTime'],
     );
 
 Map<String, dynamic> _$DaySlotModelToJson(_DaySlotModel instance) =>

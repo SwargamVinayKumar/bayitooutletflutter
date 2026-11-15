@@ -64,6 +64,7 @@ class _EditTableBottomSheetState extends State<EditTableBottomSheet> {
     selectedSeatType = widget.seatType;
     available = widget.available;
     vip = widget.vip;
+    party99 = widget.party99;
     remainingImages = List.from(widget.currentImages);
   }
 
@@ -241,6 +242,28 @@ class _EditTableBottomSheetState extends State<EditTableBottomSheet> {
                   onChanged: (value) {
                     setState(() {
                       vip = value;
+                    });
+                  },
+                ),
+              ],
+            ),
+            const SizedBox(height: 20),
+            Row(
+              children: [
+                const Expanded(
+                  child: Text(
+                    "Party 99 Table",
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+                CustomSwitchComponent(
+                  value: party99,
+                  onChanged: (value) {
+                    setState(() {
+                      party99 = value;
                     });
                   },
                 ),

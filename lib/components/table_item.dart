@@ -9,6 +9,7 @@ class TableItem extends StatelessWidget {
   final Color statusColor;
   final VoidCallback? onTap;
   final bool vip;
+  final bool party99;
 
   const TableItem({
     super.key,
@@ -18,7 +19,8 @@ class TableItem extends StatelessWidget {
     required this.status,
     required this.statusColor,
     this.onTap,
-    required this.vip
+    required this.vip,
+    required this.party99
   });
 
   @override
@@ -57,9 +59,13 @@ class TableItem extends StatelessWidget {
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  const SizedBox(height: 8),
-                  if(vip) Image.asset("assets/images/VIP.png",width: 40,height: 25,),
-                  const SizedBox(height: 8),
+                  Row(
+                    children: [
+                      if(vip) Image.asset("assets/images/VIP.png",width: 50,height:  50,),
+                      if(party99) Image.asset("assets/images/party99_tag.png",width:  50,height:  50,),
+                    ],
+                  ),
+                  if(party99) const SizedBox(height: 8),
                   Text(
                     seats,
                     style: const TextStyle(

@@ -1,3 +1,4 @@
+import 'package:bayitooutlet/utils/auth_utils.dart';
 import 'package:flutter/material.dart';
 import '../utils/gradient_text.dart';
 
@@ -114,7 +115,7 @@ class BookingCardComponent extends StatelessWidget {
               ),
               _InfoItem(
                 icon: Icons.access_time,
-                text: time,
+                text: AuthUtils.formatDate(DateTime.tryParse(time)),
               ),
             ],
           ),

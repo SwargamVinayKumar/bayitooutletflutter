@@ -1461,7 +1461,7 @@ $ConfirmBookingDataCopyWith<$Res>? get data {
 /// @nodoc
 mixin _$ConfirmBookingData {
 
-@JsonKey(name: '_id') String? get bookingId; dynamic get userId; String? get outletId; String? get tableId; String? get seatId; int? get bookingOTP; String? get checkIn; String? get checkOut; int? get duration; int? get subTotal; int? get discount; int? get amount; String? get bookingType; String? get paymentType; String? get status; String? get paymentLink; String? get orderId; String? get paymentId;
+@JsonKey(name: '_id') String? get bookingId; dynamic get userId; String? get outletId; String? get tableId; String? get seatId; List<dynamic>? get seatIds; int? get bookingOTP; String? get checkIn; String? get checkOut; int? get duration; int? get subTotal; int? get discount; int? get amount; String? get bookingType; String? get paymentType; String? get status; String? get paymentLink; String? get orderId; String? get paymentId;
 /// Create a copy of ConfirmBookingData
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1474,16 +1474,16 @@ $ConfirmBookingDataCopyWith<ConfirmBookingData> get copyWith => _$ConfirmBooking
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ConfirmBookingData&&(identical(other.bookingId, bookingId) || other.bookingId == bookingId)&&const DeepCollectionEquality().equals(other.userId, userId)&&(identical(other.outletId, outletId) || other.outletId == outletId)&&(identical(other.tableId, tableId) || other.tableId == tableId)&&(identical(other.seatId, seatId) || other.seatId == seatId)&&(identical(other.bookingOTP, bookingOTP) || other.bookingOTP == bookingOTP)&&(identical(other.checkIn, checkIn) || other.checkIn == checkIn)&&(identical(other.checkOut, checkOut) || other.checkOut == checkOut)&&(identical(other.duration, duration) || other.duration == duration)&&(identical(other.subTotal, subTotal) || other.subTotal == subTotal)&&(identical(other.discount, discount) || other.discount == discount)&&(identical(other.amount, amount) || other.amount == amount)&&(identical(other.bookingType, bookingType) || other.bookingType == bookingType)&&(identical(other.paymentType, paymentType) || other.paymentType == paymentType)&&(identical(other.status, status) || other.status == status)&&(identical(other.paymentLink, paymentLink) || other.paymentLink == paymentLink)&&(identical(other.orderId, orderId) || other.orderId == orderId)&&(identical(other.paymentId, paymentId) || other.paymentId == paymentId));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ConfirmBookingData&&(identical(other.bookingId, bookingId) || other.bookingId == bookingId)&&const DeepCollectionEquality().equals(other.userId, userId)&&(identical(other.outletId, outletId) || other.outletId == outletId)&&(identical(other.tableId, tableId) || other.tableId == tableId)&&(identical(other.seatId, seatId) || other.seatId == seatId)&&const DeepCollectionEquality().equals(other.seatIds, seatIds)&&(identical(other.bookingOTP, bookingOTP) || other.bookingOTP == bookingOTP)&&(identical(other.checkIn, checkIn) || other.checkIn == checkIn)&&(identical(other.checkOut, checkOut) || other.checkOut == checkOut)&&(identical(other.duration, duration) || other.duration == duration)&&(identical(other.subTotal, subTotal) || other.subTotal == subTotal)&&(identical(other.discount, discount) || other.discount == discount)&&(identical(other.amount, amount) || other.amount == amount)&&(identical(other.bookingType, bookingType) || other.bookingType == bookingType)&&(identical(other.paymentType, paymentType) || other.paymentType == paymentType)&&(identical(other.status, status) || other.status == status)&&(identical(other.paymentLink, paymentLink) || other.paymentLink == paymentLink)&&(identical(other.orderId, orderId) || other.orderId == orderId)&&(identical(other.paymentId, paymentId) || other.paymentId == paymentId));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,bookingId,const DeepCollectionEquality().hash(userId),outletId,tableId,seatId,bookingOTP,checkIn,checkOut,duration,subTotal,discount,amount,bookingType,paymentType,status,paymentLink,orderId,paymentId);
+int get hashCode => Object.hashAll([runtimeType,bookingId,const DeepCollectionEquality().hash(userId),outletId,tableId,seatId,const DeepCollectionEquality().hash(seatIds),bookingOTP,checkIn,checkOut,duration,subTotal,discount,amount,bookingType,paymentType,status,paymentLink,orderId,paymentId]);
 
 @override
 String toString() {
-  return 'ConfirmBookingData(bookingId: $bookingId, userId: $userId, outletId: $outletId, tableId: $tableId, seatId: $seatId, bookingOTP: $bookingOTP, checkIn: $checkIn, checkOut: $checkOut, duration: $duration, subTotal: $subTotal, discount: $discount, amount: $amount, bookingType: $bookingType, paymentType: $paymentType, status: $status, paymentLink: $paymentLink, orderId: $orderId, paymentId: $paymentId)';
+  return 'ConfirmBookingData(bookingId: $bookingId, userId: $userId, outletId: $outletId, tableId: $tableId, seatId: $seatId, seatIds: $seatIds, bookingOTP: $bookingOTP, checkIn: $checkIn, checkOut: $checkOut, duration: $duration, subTotal: $subTotal, discount: $discount, amount: $amount, bookingType: $bookingType, paymentType: $paymentType, status: $status, paymentLink: $paymentLink, orderId: $orderId, paymentId: $paymentId)';
 }
 
 
@@ -1494,7 +1494,7 @@ abstract mixin class $ConfirmBookingDataCopyWith<$Res>  {
   factory $ConfirmBookingDataCopyWith(ConfirmBookingData value, $Res Function(ConfirmBookingData) _then) = _$ConfirmBookingDataCopyWithImpl;
 @useResult
 $Res call({
-@JsonKey(name: '_id') String? bookingId, dynamic userId, String? outletId, String? tableId, String? seatId, int? bookingOTP, String? checkIn, String? checkOut, int? duration, int? subTotal, int? discount, int? amount, String? bookingType, String? paymentType, String? status, String? paymentLink, String? orderId, String? paymentId
+@JsonKey(name: '_id') String? bookingId, dynamic userId, String? outletId, String? tableId, String? seatId, List<dynamic>? seatIds, int? bookingOTP, String? checkIn, String? checkOut, int? duration, int? subTotal, int? discount, int? amount, String? bookingType, String? paymentType, String? status, String? paymentLink, String? orderId, String? paymentId
 });
 
 
@@ -1511,14 +1511,15 @@ class _$ConfirmBookingDataCopyWithImpl<$Res>
 
 /// Create a copy of ConfirmBookingData
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? bookingId = freezed,Object? userId = freezed,Object? outletId = freezed,Object? tableId = freezed,Object? seatId = freezed,Object? bookingOTP = freezed,Object? checkIn = freezed,Object? checkOut = freezed,Object? duration = freezed,Object? subTotal = freezed,Object? discount = freezed,Object? amount = freezed,Object? bookingType = freezed,Object? paymentType = freezed,Object? status = freezed,Object? paymentLink = freezed,Object? orderId = freezed,Object? paymentId = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? bookingId = freezed,Object? userId = freezed,Object? outletId = freezed,Object? tableId = freezed,Object? seatId = freezed,Object? seatIds = freezed,Object? bookingOTP = freezed,Object? checkIn = freezed,Object? checkOut = freezed,Object? duration = freezed,Object? subTotal = freezed,Object? discount = freezed,Object? amount = freezed,Object? bookingType = freezed,Object? paymentType = freezed,Object? status = freezed,Object? paymentLink = freezed,Object? orderId = freezed,Object? paymentId = freezed,}) {
   return _then(_self.copyWith(
 bookingId: freezed == bookingId ? _self.bookingId : bookingId // ignore: cast_nullable_to_non_nullable
 as String?,userId: freezed == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
 as dynamic,outletId: freezed == outletId ? _self.outletId : outletId // ignore: cast_nullable_to_non_nullable
 as String?,tableId: freezed == tableId ? _self.tableId : tableId // ignore: cast_nullable_to_non_nullable
 as String?,seatId: freezed == seatId ? _self.seatId : seatId // ignore: cast_nullable_to_non_nullable
-as String?,bookingOTP: freezed == bookingOTP ? _self.bookingOTP : bookingOTP // ignore: cast_nullable_to_non_nullable
+as String?,seatIds: freezed == seatIds ? _self.seatIds : seatIds // ignore: cast_nullable_to_non_nullable
+as List<dynamic>?,bookingOTP: freezed == bookingOTP ? _self.bookingOTP : bookingOTP // ignore: cast_nullable_to_non_nullable
 as int?,checkIn: freezed == checkIn ? _self.checkIn : checkIn // ignore: cast_nullable_to_non_nullable
 as String?,checkOut: freezed == checkOut ? _self.checkOut : checkOut // ignore: cast_nullable_to_non_nullable
 as String?,duration: freezed == duration ? _self.duration : duration // ignore: cast_nullable_to_non_nullable
@@ -1616,10 +1617,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: '_id')  String? bookingId,  dynamic userId,  String? outletId,  String? tableId,  String? seatId,  int? bookingOTP,  String? checkIn,  String? checkOut,  int? duration,  int? subTotal,  int? discount,  int? amount,  String? bookingType,  String? paymentType,  String? status,  String? paymentLink,  String? orderId,  String? paymentId)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: '_id')  String? bookingId,  dynamic userId,  String? outletId,  String? tableId,  String? seatId,  List<dynamic>? seatIds,  int? bookingOTP,  String? checkIn,  String? checkOut,  int? duration,  int? subTotal,  int? discount,  int? amount,  String? bookingType,  String? paymentType,  String? status,  String? paymentLink,  String? orderId,  String? paymentId)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ConfirmBookingData() when $default != null:
-return $default(_that.bookingId,_that.userId,_that.outletId,_that.tableId,_that.seatId,_that.bookingOTP,_that.checkIn,_that.checkOut,_that.duration,_that.subTotal,_that.discount,_that.amount,_that.bookingType,_that.paymentType,_that.status,_that.paymentLink,_that.orderId,_that.paymentId);case _:
+return $default(_that.bookingId,_that.userId,_that.outletId,_that.tableId,_that.seatId,_that.seatIds,_that.bookingOTP,_that.checkIn,_that.checkOut,_that.duration,_that.subTotal,_that.discount,_that.amount,_that.bookingType,_that.paymentType,_that.status,_that.paymentLink,_that.orderId,_that.paymentId);case _:
   return orElse();
 
 }
@@ -1637,10 +1638,10 @@ return $default(_that.bookingId,_that.userId,_that.outletId,_that.tableId,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: '_id')  String? bookingId,  dynamic userId,  String? outletId,  String? tableId,  String? seatId,  int? bookingOTP,  String? checkIn,  String? checkOut,  int? duration,  int? subTotal,  int? discount,  int? amount,  String? bookingType,  String? paymentType,  String? status,  String? paymentLink,  String? orderId,  String? paymentId)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: '_id')  String? bookingId,  dynamic userId,  String? outletId,  String? tableId,  String? seatId,  List<dynamic>? seatIds,  int? bookingOTP,  String? checkIn,  String? checkOut,  int? duration,  int? subTotal,  int? discount,  int? amount,  String? bookingType,  String? paymentType,  String? status,  String? paymentLink,  String? orderId,  String? paymentId)  $default,) {final _that = this;
 switch (_that) {
 case _ConfirmBookingData():
-return $default(_that.bookingId,_that.userId,_that.outletId,_that.tableId,_that.seatId,_that.bookingOTP,_that.checkIn,_that.checkOut,_that.duration,_that.subTotal,_that.discount,_that.amount,_that.bookingType,_that.paymentType,_that.status,_that.paymentLink,_that.orderId,_that.paymentId);case _:
+return $default(_that.bookingId,_that.userId,_that.outletId,_that.tableId,_that.seatId,_that.seatIds,_that.bookingOTP,_that.checkIn,_that.checkOut,_that.duration,_that.subTotal,_that.discount,_that.amount,_that.bookingType,_that.paymentType,_that.status,_that.paymentLink,_that.orderId,_that.paymentId);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1657,10 +1658,10 @@ return $default(_that.bookingId,_that.userId,_that.outletId,_that.tableId,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: '_id')  String? bookingId,  dynamic userId,  String? outletId,  String? tableId,  String? seatId,  int? bookingOTP,  String? checkIn,  String? checkOut,  int? duration,  int? subTotal,  int? discount,  int? amount,  String? bookingType,  String? paymentType,  String? status,  String? paymentLink,  String? orderId,  String? paymentId)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: '_id')  String? bookingId,  dynamic userId,  String? outletId,  String? tableId,  String? seatId,  List<dynamic>? seatIds,  int? bookingOTP,  String? checkIn,  String? checkOut,  int? duration,  int? subTotal,  int? discount,  int? amount,  String? bookingType,  String? paymentType,  String? status,  String? paymentLink,  String? orderId,  String? paymentId)?  $default,) {final _that = this;
 switch (_that) {
 case _ConfirmBookingData() when $default != null:
-return $default(_that.bookingId,_that.userId,_that.outletId,_that.tableId,_that.seatId,_that.bookingOTP,_that.checkIn,_that.checkOut,_that.duration,_that.subTotal,_that.discount,_that.amount,_that.bookingType,_that.paymentType,_that.status,_that.paymentLink,_that.orderId,_that.paymentId);case _:
+return $default(_that.bookingId,_that.userId,_that.outletId,_that.tableId,_that.seatId,_that.seatIds,_that.bookingOTP,_that.checkIn,_that.checkOut,_that.duration,_that.subTotal,_that.discount,_that.amount,_that.bookingType,_that.paymentType,_that.status,_that.paymentLink,_that.orderId,_that.paymentId);case _:
   return null;
 
 }
@@ -1672,7 +1673,7 @@ return $default(_that.bookingId,_that.userId,_that.outletId,_that.tableId,_that.
 @JsonSerializable()
 
 class _ConfirmBookingData implements ConfirmBookingData {
-  const _ConfirmBookingData({@JsonKey(name: '_id') this.bookingId, this.userId, this.outletId, this.tableId, this.seatId, this.bookingOTP, this.checkIn, this.checkOut, this.duration, this.subTotal, this.discount, this.amount, this.bookingType, this.paymentType, this.status, this.paymentLink, this.orderId, this.paymentId});
+  const _ConfirmBookingData({@JsonKey(name: '_id') this.bookingId, this.userId, this.outletId, this.tableId, this.seatId, final  List<dynamic>? seatIds, this.bookingOTP, this.checkIn, this.checkOut, this.duration, this.subTotal, this.discount, this.amount, this.bookingType, this.paymentType, this.status, this.paymentLink, this.orderId, this.paymentId}): _seatIds = seatIds;
   factory _ConfirmBookingData.fromJson(Map<String, dynamic> json) => _$ConfirmBookingDataFromJson(json);
 
 @override@JsonKey(name: '_id') final  String? bookingId;
@@ -1680,6 +1681,15 @@ class _ConfirmBookingData implements ConfirmBookingData {
 @override final  String? outletId;
 @override final  String? tableId;
 @override final  String? seatId;
+ final  List<dynamic>? _seatIds;
+@override List<dynamic>? get seatIds {
+  final value = _seatIds;
+  if (value == null) return null;
+  if (_seatIds is EqualUnmodifiableListView) return _seatIds;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(value);
+}
+
 @override final  int? bookingOTP;
 @override final  String? checkIn;
 @override final  String? checkOut;
@@ -1707,16 +1717,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ConfirmBookingData&&(identical(other.bookingId, bookingId) || other.bookingId == bookingId)&&const DeepCollectionEquality().equals(other.userId, userId)&&(identical(other.outletId, outletId) || other.outletId == outletId)&&(identical(other.tableId, tableId) || other.tableId == tableId)&&(identical(other.seatId, seatId) || other.seatId == seatId)&&(identical(other.bookingOTP, bookingOTP) || other.bookingOTP == bookingOTP)&&(identical(other.checkIn, checkIn) || other.checkIn == checkIn)&&(identical(other.checkOut, checkOut) || other.checkOut == checkOut)&&(identical(other.duration, duration) || other.duration == duration)&&(identical(other.subTotal, subTotal) || other.subTotal == subTotal)&&(identical(other.discount, discount) || other.discount == discount)&&(identical(other.amount, amount) || other.amount == amount)&&(identical(other.bookingType, bookingType) || other.bookingType == bookingType)&&(identical(other.paymentType, paymentType) || other.paymentType == paymentType)&&(identical(other.status, status) || other.status == status)&&(identical(other.paymentLink, paymentLink) || other.paymentLink == paymentLink)&&(identical(other.orderId, orderId) || other.orderId == orderId)&&(identical(other.paymentId, paymentId) || other.paymentId == paymentId));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ConfirmBookingData&&(identical(other.bookingId, bookingId) || other.bookingId == bookingId)&&const DeepCollectionEquality().equals(other.userId, userId)&&(identical(other.outletId, outletId) || other.outletId == outletId)&&(identical(other.tableId, tableId) || other.tableId == tableId)&&(identical(other.seatId, seatId) || other.seatId == seatId)&&const DeepCollectionEquality().equals(other._seatIds, _seatIds)&&(identical(other.bookingOTP, bookingOTP) || other.bookingOTP == bookingOTP)&&(identical(other.checkIn, checkIn) || other.checkIn == checkIn)&&(identical(other.checkOut, checkOut) || other.checkOut == checkOut)&&(identical(other.duration, duration) || other.duration == duration)&&(identical(other.subTotal, subTotal) || other.subTotal == subTotal)&&(identical(other.discount, discount) || other.discount == discount)&&(identical(other.amount, amount) || other.amount == amount)&&(identical(other.bookingType, bookingType) || other.bookingType == bookingType)&&(identical(other.paymentType, paymentType) || other.paymentType == paymentType)&&(identical(other.status, status) || other.status == status)&&(identical(other.paymentLink, paymentLink) || other.paymentLink == paymentLink)&&(identical(other.orderId, orderId) || other.orderId == orderId)&&(identical(other.paymentId, paymentId) || other.paymentId == paymentId));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,bookingId,const DeepCollectionEquality().hash(userId),outletId,tableId,seatId,bookingOTP,checkIn,checkOut,duration,subTotal,discount,amount,bookingType,paymentType,status,paymentLink,orderId,paymentId);
+int get hashCode => Object.hashAll([runtimeType,bookingId,const DeepCollectionEquality().hash(userId),outletId,tableId,seatId,const DeepCollectionEquality().hash(_seatIds),bookingOTP,checkIn,checkOut,duration,subTotal,discount,amount,bookingType,paymentType,status,paymentLink,orderId,paymentId]);
 
 @override
 String toString() {
-  return 'ConfirmBookingData(bookingId: $bookingId, userId: $userId, outletId: $outletId, tableId: $tableId, seatId: $seatId, bookingOTP: $bookingOTP, checkIn: $checkIn, checkOut: $checkOut, duration: $duration, subTotal: $subTotal, discount: $discount, amount: $amount, bookingType: $bookingType, paymentType: $paymentType, status: $status, paymentLink: $paymentLink, orderId: $orderId, paymentId: $paymentId)';
+  return 'ConfirmBookingData(bookingId: $bookingId, userId: $userId, outletId: $outletId, tableId: $tableId, seatId: $seatId, seatIds: $seatIds, bookingOTP: $bookingOTP, checkIn: $checkIn, checkOut: $checkOut, duration: $duration, subTotal: $subTotal, discount: $discount, amount: $amount, bookingType: $bookingType, paymentType: $paymentType, status: $status, paymentLink: $paymentLink, orderId: $orderId, paymentId: $paymentId)';
 }
 
 
@@ -1727,7 +1737,7 @@ abstract mixin class _$ConfirmBookingDataCopyWith<$Res> implements $ConfirmBooki
   factory _$ConfirmBookingDataCopyWith(_ConfirmBookingData value, $Res Function(_ConfirmBookingData) _then) = __$ConfirmBookingDataCopyWithImpl;
 @override @useResult
 $Res call({
-@JsonKey(name: '_id') String? bookingId, dynamic userId, String? outletId, String? tableId, String? seatId, int? bookingOTP, String? checkIn, String? checkOut, int? duration, int? subTotal, int? discount, int? amount, String? bookingType, String? paymentType, String? status, String? paymentLink, String? orderId, String? paymentId
+@JsonKey(name: '_id') String? bookingId, dynamic userId, String? outletId, String? tableId, String? seatId, List<dynamic>? seatIds, int? bookingOTP, String? checkIn, String? checkOut, int? duration, int? subTotal, int? discount, int? amount, String? bookingType, String? paymentType, String? status, String? paymentLink, String? orderId, String? paymentId
 });
 
 
@@ -1744,14 +1754,15 @@ class __$ConfirmBookingDataCopyWithImpl<$Res>
 
 /// Create a copy of ConfirmBookingData
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? bookingId = freezed,Object? userId = freezed,Object? outletId = freezed,Object? tableId = freezed,Object? seatId = freezed,Object? bookingOTP = freezed,Object? checkIn = freezed,Object? checkOut = freezed,Object? duration = freezed,Object? subTotal = freezed,Object? discount = freezed,Object? amount = freezed,Object? bookingType = freezed,Object? paymentType = freezed,Object? status = freezed,Object? paymentLink = freezed,Object? orderId = freezed,Object? paymentId = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? bookingId = freezed,Object? userId = freezed,Object? outletId = freezed,Object? tableId = freezed,Object? seatId = freezed,Object? seatIds = freezed,Object? bookingOTP = freezed,Object? checkIn = freezed,Object? checkOut = freezed,Object? duration = freezed,Object? subTotal = freezed,Object? discount = freezed,Object? amount = freezed,Object? bookingType = freezed,Object? paymentType = freezed,Object? status = freezed,Object? paymentLink = freezed,Object? orderId = freezed,Object? paymentId = freezed,}) {
   return _then(_ConfirmBookingData(
 bookingId: freezed == bookingId ? _self.bookingId : bookingId // ignore: cast_nullable_to_non_nullable
 as String?,userId: freezed == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
 as dynamic,outletId: freezed == outletId ? _self.outletId : outletId // ignore: cast_nullable_to_non_nullable
 as String?,tableId: freezed == tableId ? _self.tableId : tableId // ignore: cast_nullable_to_non_nullable
 as String?,seatId: freezed == seatId ? _self.seatId : seatId // ignore: cast_nullable_to_non_nullable
-as String?,bookingOTP: freezed == bookingOTP ? _self.bookingOTP : bookingOTP // ignore: cast_nullable_to_non_nullable
+as String?,seatIds: freezed == seatIds ? _self._seatIds : seatIds // ignore: cast_nullable_to_non_nullable
+as List<dynamic>?,bookingOTP: freezed == bookingOTP ? _self.bookingOTP : bookingOTP // ignore: cast_nullable_to_non_nullable
 as int?,checkIn: freezed == checkIn ? _self.checkIn : checkIn // ignore: cast_nullable_to_non_nullable
 as String?,checkOut: freezed == checkOut ? _self.checkOut : checkOut // ignore: cast_nullable_to_non_nullable
 as String?,duration: freezed == duration ? _self.duration : duration // ignore: cast_nullable_to_non_nullable
@@ -1775,7 +1786,7 @@ as String?,
 /// @nodoc
 mixin _$BookingModel {
 
-@JsonKey(name: '_id') String? get id; String? get status; UserModel? get userId; OutletModel? get outletId; TableModel? get tableId; String? get seatId; String? get bookingType; int? get bookingOTP; String? get paymentType; String? get orderId; String? get paymentId; String? get checkIn; String? get checkOut; dynamic get bookingHours; dynamic get baseCharges; dynamic get professionalCharges; dynamic get amount; dynamic get discount; dynamic get charges; dynamic get subTotal; dynamic get refundedAmount; List<BookingLog>? get logs; String? get couponId; List<dynamic>? get paymentLogs; dynamic get guestDetailsList; bool? get userVisited; dynamic get cancellationDetails; String? get createdAt; String? get updatedAt; BookingModel? get bookingMappedTo; List<BookingModel>? get userBookings;
+@JsonKey(name: '_id') String? get id; String? get status; UserModel? get userId; OutletModel? get outletId; TableModel? get tableId; String? get seatId; List<dynamic>? get seatIds; String? get bookingType; int? get bookingOTP; String? get paymentType; String? get orderId; String? get paymentId; String? get checkIn; String? get checkOut; dynamic get bookingHours; dynamic get baseCharges; dynamic get professionalCharges; dynamic get amount; dynamic get discount; dynamic get charges; dynamic get subTotal; dynamic get refundedAmount; List<BookingLog>? get logs; String? get couponId; List<dynamic>? get paymentLogs; dynamic get guestDetailsList; bool? get userVisited; dynamic get cancellationDetails; String? get createdAt; String? get updatedAt; BookingModel? get bookingMappedTo; List<BookingModel>? get userBookings;
 /// Create a copy of BookingModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1788,16 +1799,16 @@ $BookingModelCopyWith<BookingModel> get copyWith => _$BookingModelCopyWithImpl<B
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is BookingModel&&(identical(other.id, id) || other.id == id)&&(identical(other.status, status) || other.status == status)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.outletId, outletId) || other.outletId == outletId)&&(identical(other.tableId, tableId) || other.tableId == tableId)&&(identical(other.seatId, seatId) || other.seatId == seatId)&&(identical(other.bookingType, bookingType) || other.bookingType == bookingType)&&(identical(other.bookingOTP, bookingOTP) || other.bookingOTP == bookingOTP)&&(identical(other.paymentType, paymentType) || other.paymentType == paymentType)&&(identical(other.orderId, orderId) || other.orderId == orderId)&&(identical(other.paymentId, paymentId) || other.paymentId == paymentId)&&(identical(other.checkIn, checkIn) || other.checkIn == checkIn)&&(identical(other.checkOut, checkOut) || other.checkOut == checkOut)&&const DeepCollectionEquality().equals(other.bookingHours, bookingHours)&&const DeepCollectionEquality().equals(other.baseCharges, baseCharges)&&const DeepCollectionEquality().equals(other.professionalCharges, professionalCharges)&&const DeepCollectionEquality().equals(other.amount, amount)&&const DeepCollectionEquality().equals(other.discount, discount)&&const DeepCollectionEquality().equals(other.charges, charges)&&const DeepCollectionEquality().equals(other.subTotal, subTotal)&&const DeepCollectionEquality().equals(other.refundedAmount, refundedAmount)&&const DeepCollectionEquality().equals(other.logs, logs)&&(identical(other.couponId, couponId) || other.couponId == couponId)&&const DeepCollectionEquality().equals(other.paymentLogs, paymentLogs)&&const DeepCollectionEquality().equals(other.guestDetailsList, guestDetailsList)&&(identical(other.userVisited, userVisited) || other.userVisited == userVisited)&&const DeepCollectionEquality().equals(other.cancellationDetails, cancellationDetails)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.bookingMappedTo, bookingMappedTo) || other.bookingMappedTo == bookingMappedTo)&&const DeepCollectionEquality().equals(other.userBookings, userBookings));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BookingModel&&(identical(other.id, id) || other.id == id)&&(identical(other.status, status) || other.status == status)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.outletId, outletId) || other.outletId == outletId)&&(identical(other.tableId, tableId) || other.tableId == tableId)&&(identical(other.seatId, seatId) || other.seatId == seatId)&&const DeepCollectionEquality().equals(other.seatIds, seatIds)&&(identical(other.bookingType, bookingType) || other.bookingType == bookingType)&&(identical(other.bookingOTP, bookingOTP) || other.bookingOTP == bookingOTP)&&(identical(other.paymentType, paymentType) || other.paymentType == paymentType)&&(identical(other.orderId, orderId) || other.orderId == orderId)&&(identical(other.paymentId, paymentId) || other.paymentId == paymentId)&&(identical(other.checkIn, checkIn) || other.checkIn == checkIn)&&(identical(other.checkOut, checkOut) || other.checkOut == checkOut)&&const DeepCollectionEquality().equals(other.bookingHours, bookingHours)&&const DeepCollectionEquality().equals(other.baseCharges, baseCharges)&&const DeepCollectionEquality().equals(other.professionalCharges, professionalCharges)&&const DeepCollectionEquality().equals(other.amount, amount)&&const DeepCollectionEquality().equals(other.discount, discount)&&const DeepCollectionEquality().equals(other.charges, charges)&&const DeepCollectionEquality().equals(other.subTotal, subTotal)&&const DeepCollectionEquality().equals(other.refundedAmount, refundedAmount)&&const DeepCollectionEquality().equals(other.logs, logs)&&(identical(other.couponId, couponId) || other.couponId == couponId)&&const DeepCollectionEquality().equals(other.paymentLogs, paymentLogs)&&const DeepCollectionEquality().equals(other.guestDetailsList, guestDetailsList)&&(identical(other.userVisited, userVisited) || other.userVisited == userVisited)&&const DeepCollectionEquality().equals(other.cancellationDetails, cancellationDetails)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.bookingMappedTo, bookingMappedTo) || other.bookingMappedTo == bookingMappedTo)&&const DeepCollectionEquality().equals(other.userBookings, userBookings));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hashAll([runtimeType,id,status,userId,outletId,tableId,seatId,bookingType,bookingOTP,paymentType,orderId,paymentId,checkIn,checkOut,const DeepCollectionEquality().hash(bookingHours),const DeepCollectionEquality().hash(baseCharges),const DeepCollectionEquality().hash(professionalCharges),const DeepCollectionEquality().hash(amount),const DeepCollectionEquality().hash(discount),const DeepCollectionEquality().hash(charges),const DeepCollectionEquality().hash(subTotal),const DeepCollectionEquality().hash(refundedAmount),const DeepCollectionEquality().hash(logs),couponId,const DeepCollectionEquality().hash(paymentLogs),const DeepCollectionEquality().hash(guestDetailsList),userVisited,const DeepCollectionEquality().hash(cancellationDetails),createdAt,updatedAt,bookingMappedTo,const DeepCollectionEquality().hash(userBookings)]);
+int get hashCode => Object.hashAll([runtimeType,id,status,userId,outletId,tableId,seatId,const DeepCollectionEquality().hash(seatIds),bookingType,bookingOTP,paymentType,orderId,paymentId,checkIn,checkOut,const DeepCollectionEquality().hash(bookingHours),const DeepCollectionEquality().hash(baseCharges),const DeepCollectionEquality().hash(professionalCharges),const DeepCollectionEquality().hash(amount),const DeepCollectionEquality().hash(discount),const DeepCollectionEquality().hash(charges),const DeepCollectionEquality().hash(subTotal),const DeepCollectionEquality().hash(refundedAmount),const DeepCollectionEquality().hash(logs),couponId,const DeepCollectionEquality().hash(paymentLogs),const DeepCollectionEquality().hash(guestDetailsList),userVisited,const DeepCollectionEquality().hash(cancellationDetails),createdAt,updatedAt,bookingMappedTo,const DeepCollectionEquality().hash(userBookings)]);
 
 @override
 String toString() {
-  return 'BookingModel(id: $id, status: $status, userId: $userId, outletId: $outletId, tableId: $tableId, seatId: $seatId, bookingType: $bookingType, bookingOTP: $bookingOTP, paymentType: $paymentType, orderId: $orderId, paymentId: $paymentId, checkIn: $checkIn, checkOut: $checkOut, bookingHours: $bookingHours, baseCharges: $baseCharges, professionalCharges: $professionalCharges, amount: $amount, discount: $discount, charges: $charges, subTotal: $subTotal, refundedAmount: $refundedAmount, logs: $logs, couponId: $couponId, paymentLogs: $paymentLogs, guestDetailsList: $guestDetailsList, userVisited: $userVisited, cancellationDetails: $cancellationDetails, createdAt: $createdAt, updatedAt: $updatedAt, bookingMappedTo: $bookingMappedTo, userBookings: $userBookings)';
+  return 'BookingModel(id: $id, status: $status, userId: $userId, outletId: $outletId, tableId: $tableId, seatId: $seatId, seatIds: $seatIds, bookingType: $bookingType, bookingOTP: $bookingOTP, paymentType: $paymentType, orderId: $orderId, paymentId: $paymentId, checkIn: $checkIn, checkOut: $checkOut, bookingHours: $bookingHours, baseCharges: $baseCharges, professionalCharges: $professionalCharges, amount: $amount, discount: $discount, charges: $charges, subTotal: $subTotal, refundedAmount: $refundedAmount, logs: $logs, couponId: $couponId, paymentLogs: $paymentLogs, guestDetailsList: $guestDetailsList, userVisited: $userVisited, cancellationDetails: $cancellationDetails, createdAt: $createdAt, updatedAt: $updatedAt, bookingMappedTo: $bookingMappedTo, userBookings: $userBookings)';
 }
 
 
@@ -1808,7 +1819,7 @@ abstract mixin class $BookingModelCopyWith<$Res>  {
   factory $BookingModelCopyWith(BookingModel value, $Res Function(BookingModel) _then) = _$BookingModelCopyWithImpl;
 @useResult
 $Res call({
-@JsonKey(name: '_id') String? id, String? status, UserModel? userId, OutletModel? outletId, TableModel? tableId, String? seatId, String? bookingType, int? bookingOTP, String? paymentType, String? orderId, String? paymentId, String? checkIn, String? checkOut, dynamic bookingHours, dynamic baseCharges, dynamic professionalCharges, dynamic amount, dynamic discount, dynamic charges, dynamic subTotal, dynamic refundedAmount, List<BookingLog>? logs, String? couponId, List<dynamic>? paymentLogs, dynamic guestDetailsList, bool? userVisited, dynamic cancellationDetails, String? createdAt, String? updatedAt, BookingModel? bookingMappedTo, List<BookingModel>? userBookings
+@JsonKey(name: '_id') String? id, String? status, UserModel? userId, OutletModel? outletId, TableModel? tableId, String? seatId, List<dynamic>? seatIds, String? bookingType, int? bookingOTP, String? paymentType, String? orderId, String? paymentId, String? checkIn, String? checkOut, dynamic bookingHours, dynamic baseCharges, dynamic professionalCharges, dynamic amount, dynamic discount, dynamic charges, dynamic subTotal, dynamic refundedAmount, List<BookingLog>? logs, String? couponId, List<dynamic>? paymentLogs, dynamic guestDetailsList, bool? userVisited, dynamic cancellationDetails, String? createdAt, String? updatedAt, BookingModel? bookingMappedTo, List<BookingModel>? userBookings
 });
 
 
@@ -1825,7 +1836,7 @@ class _$BookingModelCopyWithImpl<$Res>
 
 /// Create a copy of BookingModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = freezed,Object? status = freezed,Object? userId = freezed,Object? outletId = freezed,Object? tableId = freezed,Object? seatId = freezed,Object? bookingType = freezed,Object? bookingOTP = freezed,Object? paymentType = freezed,Object? orderId = freezed,Object? paymentId = freezed,Object? checkIn = freezed,Object? checkOut = freezed,Object? bookingHours = freezed,Object? baseCharges = freezed,Object? professionalCharges = freezed,Object? amount = freezed,Object? discount = freezed,Object? charges = freezed,Object? subTotal = freezed,Object? refundedAmount = freezed,Object? logs = freezed,Object? couponId = freezed,Object? paymentLogs = freezed,Object? guestDetailsList = freezed,Object? userVisited = freezed,Object? cancellationDetails = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,Object? bookingMappedTo = freezed,Object? userBookings = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = freezed,Object? status = freezed,Object? userId = freezed,Object? outletId = freezed,Object? tableId = freezed,Object? seatId = freezed,Object? seatIds = freezed,Object? bookingType = freezed,Object? bookingOTP = freezed,Object? paymentType = freezed,Object? orderId = freezed,Object? paymentId = freezed,Object? checkIn = freezed,Object? checkOut = freezed,Object? bookingHours = freezed,Object? baseCharges = freezed,Object? professionalCharges = freezed,Object? amount = freezed,Object? discount = freezed,Object? charges = freezed,Object? subTotal = freezed,Object? refundedAmount = freezed,Object? logs = freezed,Object? couponId = freezed,Object? paymentLogs = freezed,Object? guestDetailsList = freezed,Object? userVisited = freezed,Object? cancellationDetails = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,Object? bookingMappedTo = freezed,Object? userBookings = freezed,}) {
   return _then(_self.copyWith(
 id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String?,status: freezed == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
@@ -1833,7 +1844,8 @@ as String?,userId: freezed == userId ? _self.userId : userId // ignore: cast_nul
 as UserModel?,outletId: freezed == outletId ? _self.outletId : outletId // ignore: cast_nullable_to_non_nullable
 as OutletModel?,tableId: freezed == tableId ? _self.tableId : tableId // ignore: cast_nullable_to_non_nullable
 as TableModel?,seatId: freezed == seatId ? _self.seatId : seatId // ignore: cast_nullable_to_non_nullable
-as String?,bookingType: freezed == bookingType ? _self.bookingType : bookingType // ignore: cast_nullable_to_non_nullable
+as String?,seatIds: freezed == seatIds ? _self.seatIds : seatIds // ignore: cast_nullable_to_non_nullable
+as List<dynamic>?,bookingType: freezed == bookingType ? _self.bookingType : bookingType // ignore: cast_nullable_to_non_nullable
 as String?,bookingOTP: freezed == bookingOTP ? _self.bookingOTP : bookingOTP // ignore: cast_nullable_to_non_nullable
 as int?,paymentType: freezed == paymentType ? _self.paymentType : paymentType // ignore: cast_nullable_to_non_nullable
 as String?,orderId: freezed == orderId ? _self.orderId : orderId // ignore: cast_nullable_to_non_nullable
@@ -1991,10 +2003,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: '_id')  String? id,  String? status,  UserModel? userId,  OutletModel? outletId,  TableModel? tableId,  String? seatId,  String? bookingType,  int? bookingOTP,  String? paymentType,  String? orderId,  String? paymentId,  String? checkIn,  String? checkOut,  dynamic bookingHours,  dynamic baseCharges,  dynamic professionalCharges,  dynamic amount,  dynamic discount,  dynamic charges,  dynamic subTotal,  dynamic refundedAmount,  List<BookingLog>? logs,  String? couponId,  List<dynamic>? paymentLogs,  dynamic guestDetailsList,  bool? userVisited,  dynamic cancellationDetails,  String? createdAt,  String? updatedAt,  BookingModel? bookingMappedTo,  List<BookingModel>? userBookings)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: '_id')  String? id,  String? status,  UserModel? userId,  OutletModel? outletId,  TableModel? tableId,  String? seatId,  List<dynamic>? seatIds,  String? bookingType,  int? bookingOTP,  String? paymentType,  String? orderId,  String? paymentId,  String? checkIn,  String? checkOut,  dynamic bookingHours,  dynamic baseCharges,  dynamic professionalCharges,  dynamic amount,  dynamic discount,  dynamic charges,  dynamic subTotal,  dynamic refundedAmount,  List<BookingLog>? logs,  String? couponId,  List<dynamic>? paymentLogs,  dynamic guestDetailsList,  bool? userVisited,  dynamic cancellationDetails,  String? createdAt,  String? updatedAt,  BookingModel? bookingMappedTo,  List<BookingModel>? userBookings)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _BookingModel() when $default != null:
-return $default(_that.id,_that.status,_that.userId,_that.outletId,_that.tableId,_that.seatId,_that.bookingType,_that.bookingOTP,_that.paymentType,_that.orderId,_that.paymentId,_that.checkIn,_that.checkOut,_that.bookingHours,_that.baseCharges,_that.professionalCharges,_that.amount,_that.discount,_that.charges,_that.subTotal,_that.refundedAmount,_that.logs,_that.couponId,_that.paymentLogs,_that.guestDetailsList,_that.userVisited,_that.cancellationDetails,_that.createdAt,_that.updatedAt,_that.bookingMappedTo,_that.userBookings);case _:
+return $default(_that.id,_that.status,_that.userId,_that.outletId,_that.tableId,_that.seatId,_that.seatIds,_that.bookingType,_that.bookingOTP,_that.paymentType,_that.orderId,_that.paymentId,_that.checkIn,_that.checkOut,_that.bookingHours,_that.baseCharges,_that.professionalCharges,_that.amount,_that.discount,_that.charges,_that.subTotal,_that.refundedAmount,_that.logs,_that.couponId,_that.paymentLogs,_that.guestDetailsList,_that.userVisited,_that.cancellationDetails,_that.createdAt,_that.updatedAt,_that.bookingMappedTo,_that.userBookings);case _:
   return orElse();
 
 }
@@ -2012,10 +2024,10 @@ return $default(_that.id,_that.status,_that.userId,_that.outletId,_that.tableId,
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: '_id')  String? id,  String? status,  UserModel? userId,  OutletModel? outletId,  TableModel? tableId,  String? seatId,  String? bookingType,  int? bookingOTP,  String? paymentType,  String? orderId,  String? paymentId,  String? checkIn,  String? checkOut,  dynamic bookingHours,  dynamic baseCharges,  dynamic professionalCharges,  dynamic amount,  dynamic discount,  dynamic charges,  dynamic subTotal,  dynamic refundedAmount,  List<BookingLog>? logs,  String? couponId,  List<dynamic>? paymentLogs,  dynamic guestDetailsList,  bool? userVisited,  dynamic cancellationDetails,  String? createdAt,  String? updatedAt,  BookingModel? bookingMappedTo,  List<BookingModel>? userBookings)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: '_id')  String? id,  String? status,  UserModel? userId,  OutletModel? outletId,  TableModel? tableId,  String? seatId,  List<dynamic>? seatIds,  String? bookingType,  int? bookingOTP,  String? paymentType,  String? orderId,  String? paymentId,  String? checkIn,  String? checkOut,  dynamic bookingHours,  dynamic baseCharges,  dynamic professionalCharges,  dynamic amount,  dynamic discount,  dynamic charges,  dynamic subTotal,  dynamic refundedAmount,  List<BookingLog>? logs,  String? couponId,  List<dynamic>? paymentLogs,  dynamic guestDetailsList,  bool? userVisited,  dynamic cancellationDetails,  String? createdAt,  String? updatedAt,  BookingModel? bookingMappedTo,  List<BookingModel>? userBookings)  $default,) {final _that = this;
 switch (_that) {
 case _BookingModel():
-return $default(_that.id,_that.status,_that.userId,_that.outletId,_that.tableId,_that.seatId,_that.bookingType,_that.bookingOTP,_that.paymentType,_that.orderId,_that.paymentId,_that.checkIn,_that.checkOut,_that.bookingHours,_that.baseCharges,_that.professionalCharges,_that.amount,_that.discount,_that.charges,_that.subTotal,_that.refundedAmount,_that.logs,_that.couponId,_that.paymentLogs,_that.guestDetailsList,_that.userVisited,_that.cancellationDetails,_that.createdAt,_that.updatedAt,_that.bookingMappedTo,_that.userBookings);case _:
+return $default(_that.id,_that.status,_that.userId,_that.outletId,_that.tableId,_that.seatId,_that.seatIds,_that.bookingType,_that.bookingOTP,_that.paymentType,_that.orderId,_that.paymentId,_that.checkIn,_that.checkOut,_that.bookingHours,_that.baseCharges,_that.professionalCharges,_that.amount,_that.discount,_that.charges,_that.subTotal,_that.refundedAmount,_that.logs,_that.couponId,_that.paymentLogs,_that.guestDetailsList,_that.userVisited,_that.cancellationDetails,_that.createdAt,_that.updatedAt,_that.bookingMappedTo,_that.userBookings);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -2032,10 +2044,10 @@ return $default(_that.id,_that.status,_that.userId,_that.outletId,_that.tableId,
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: '_id')  String? id,  String? status,  UserModel? userId,  OutletModel? outletId,  TableModel? tableId,  String? seatId,  String? bookingType,  int? bookingOTP,  String? paymentType,  String? orderId,  String? paymentId,  String? checkIn,  String? checkOut,  dynamic bookingHours,  dynamic baseCharges,  dynamic professionalCharges,  dynamic amount,  dynamic discount,  dynamic charges,  dynamic subTotal,  dynamic refundedAmount,  List<BookingLog>? logs,  String? couponId,  List<dynamic>? paymentLogs,  dynamic guestDetailsList,  bool? userVisited,  dynamic cancellationDetails,  String? createdAt,  String? updatedAt,  BookingModel? bookingMappedTo,  List<BookingModel>? userBookings)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: '_id')  String? id,  String? status,  UserModel? userId,  OutletModel? outletId,  TableModel? tableId,  String? seatId,  List<dynamic>? seatIds,  String? bookingType,  int? bookingOTP,  String? paymentType,  String? orderId,  String? paymentId,  String? checkIn,  String? checkOut,  dynamic bookingHours,  dynamic baseCharges,  dynamic professionalCharges,  dynamic amount,  dynamic discount,  dynamic charges,  dynamic subTotal,  dynamic refundedAmount,  List<BookingLog>? logs,  String? couponId,  List<dynamic>? paymentLogs,  dynamic guestDetailsList,  bool? userVisited,  dynamic cancellationDetails,  String? createdAt,  String? updatedAt,  BookingModel? bookingMappedTo,  List<BookingModel>? userBookings)?  $default,) {final _that = this;
 switch (_that) {
 case _BookingModel() when $default != null:
-return $default(_that.id,_that.status,_that.userId,_that.outletId,_that.tableId,_that.seatId,_that.bookingType,_that.bookingOTP,_that.paymentType,_that.orderId,_that.paymentId,_that.checkIn,_that.checkOut,_that.bookingHours,_that.baseCharges,_that.professionalCharges,_that.amount,_that.discount,_that.charges,_that.subTotal,_that.refundedAmount,_that.logs,_that.couponId,_that.paymentLogs,_that.guestDetailsList,_that.userVisited,_that.cancellationDetails,_that.createdAt,_that.updatedAt,_that.bookingMappedTo,_that.userBookings);case _:
+return $default(_that.id,_that.status,_that.userId,_that.outletId,_that.tableId,_that.seatId,_that.seatIds,_that.bookingType,_that.bookingOTP,_that.paymentType,_that.orderId,_that.paymentId,_that.checkIn,_that.checkOut,_that.bookingHours,_that.baseCharges,_that.professionalCharges,_that.amount,_that.discount,_that.charges,_that.subTotal,_that.refundedAmount,_that.logs,_that.couponId,_that.paymentLogs,_that.guestDetailsList,_that.userVisited,_that.cancellationDetails,_that.createdAt,_that.updatedAt,_that.bookingMappedTo,_that.userBookings);case _:
   return null;
 
 }
@@ -2047,7 +2059,7 @@ return $default(_that.id,_that.status,_that.userId,_that.outletId,_that.tableId,
 @JsonSerializable()
 
 class _BookingModel implements BookingModel {
-  const _BookingModel({@JsonKey(name: '_id') this.id, this.status, this.userId, this.outletId, this.tableId, this.seatId, this.bookingType, this.bookingOTP, this.paymentType, this.orderId, this.paymentId, this.checkIn, this.checkOut, this.bookingHours, this.baseCharges, this.professionalCharges, this.amount, this.discount, this.charges, this.subTotal, this.refundedAmount, final  List<BookingLog>? logs, this.couponId, final  List<dynamic>? paymentLogs, this.guestDetailsList, this.userVisited, this.cancellationDetails, this.createdAt, this.updatedAt, this.bookingMappedTo, final  List<BookingModel>? userBookings}): _logs = logs,_paymentLogs = paymentLogs,_userBookings = userBookings;
+  const _BookingModel({@JsonKey(name: '_id') this.id, this.status, this.userId, this.outletId, this.tableId, this.seatId, final  List<dynamic>? seatIds, this.bookingType, this.bookingOTP, this.paymentType, this.orderId, this.paymentId, this.checkIn, this.checkOut, this.bookingHours, this.baseCharges, this.professionalCharges, this.amount, this.discount, this.charges, this.subTotal, this.refundedAmount, final  List<BookingLog>? logs, this.couponId, final  List<dynamic>? paymentLogs, this.guestDetailsList, this.userVisited, this.cancellationDetails, this.createdAt, this.updatedAt, this.bookingMappedTo, final  List<BookingModel>? userBookings}): _seatIds = seatIds,_logs = logs,_paymentLogs = paymentLogs,_userBookings = userBookings;
   factory _BookingModel.fromJson(Map<String, dynamic> json) => _$BookingModelFromJson(json);
 
 @override@JsonKey(name: '_id') final  String? id;
@@ -2056,6 +2068,15 @@ class _BookingModel implements BookingModel {
 @override final  OutletModel? outletId;
 @override final  TableModel? tableId;
 @override final  String? seatId;
+ final  List<dynamic>? _seatIds;
+@override List<dynamic>? get seatIds {
+  final value = _seatIds;
+  if (value == null) return null;
+  if (_seatIds is EqualUnmodifiableListView) return _seatIds;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(value);
+}
+
 @override final  String? bookingType;
 @override final  int? bookingOTP;
 @override final  String? paymentType;
@@ -2119,16 +2140,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _BookingModel&&(identical(other.id, id) || other.id == id)&&(identical(other.status, status) || other.status == status)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.outletId, outletId) || other.outletId == outletId)&&(identical(other.tableId, tableId) || other.tableId == tableId)&&(identical(other.seatId, seatId) || other.seatId == seatId)&&(identical(other.bookingType, bookingType) || other.bookingType == bookingType)&&(identical(other.bookingOTP, bookingOTP) || other.bookingOTP == bookingOTP)&&(identical(other.paymentType, paymentType) || other.paymentType == paymentType)&&(identical(other.orderId, orderId) || other.orderId == orderId)&&(identical(other.paymentId, paymentId) || other.paymentId == paymentId)&&(identical(other.checkIn, checkIn) || other.checkIn == checkIn)&&(identical(other.checkOut, checkOut) || other.checkOut == checkOut)&&const DeepCollectionEquality().equals(other.bookingHours, bookingHours)&&const DeepCollectionEquality().equals(other.baseCharges, baseCharges)&&const DeepCollectionEquality().equals(other.professionalCharges, professionalCharges)&&const DeepCollectionEquality().equals(other.amount, amount)&&const DeepCollectionEquality().equals(other.discount, discount)&&const DeepCollectionEquality().equals(other.charges, charges)&&const DeepCollectionEquality().equals(other.subTotal, subTotal)&&const DeepCollectionEquality().equals(other.refundedAmount, refundedAmount)&&const DeepCollectionEquality().equals(other._logs, _logs)&&(identical(other.couponId, couponId) || other.couponId == couponId)&&const DeepCollectionEquality().equals(other._paymentLogs, _paymentLogs)&&const DeepCollectionEquality().equals(other.guestDetailsList, guestDetailsList)&&(identical(other.userVisited, userVisited) || other.userVisited == userVisited)&&const DeepCollectionEquality().equals(other.cancellationDetails, cancellationDetails)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.bookingMappedTo, bookingMappedTo) || other.bookingMappedTo == bookingMappedTo)&&const DeepCollectionEquality().equals(other._userBookings, _userBookings));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _BookingModel&&(identical(other.id, id) || other.id == id)&&(identical(other.status, status) || other.status == status)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.outletId, outletId) || other.outletId == outletId)&&(identical(other.tableId, tableId) || other.tableId == tableId)&&(identical(other.seatId, seatId) || other.seatId == seatId)&&const DeepCollectionEquality().equals(other._seatIds, _seatIds)&&(identical(other.bookingType, bookingType) || other.bookingType == bookingType)&&(identical(other.bookingOTP, bookingOTP) || other.bookingOTP == bookingOTP)&&(identical(other.paymentType, paymentType) || other.paymentType == paymentType)&&(identical(other.orderId, orderId) || other.orderId == orderId)&&(identical(other.paymentId, paymentId) || other.paymentId == paymentId)&&(identical(other.checkIn, checkIn) || other.checkIn == checkIn)&&(identical(other.checkOut, checkOut) || other.checkOut == checkOut)&&const DeepCollectionEquality().equals(other.bookingHours, bookingHours)&&const DeepCollectionEquality().equals(other.baseCharges, baseCharges)&&const DeepCollectionEquality().equals(other.professionalCharges, professionalCharges)&&const DeepCollectionEquality().equals(other.amount, amount)&&const DeepCollectionEquality().equals(other.discount, discount)&&const DeepCollectionEquality().equals(other.charges, charges)&&const DeepCollectionEquality().equals(other.subTotal, subTotal)&&const DeepCollectionEquality().equals(other.refundedAmount, refundedAmount)&&const DeepCollectionEquality().equals(other._logs, _logs)&&(identical(other.couponId, couponId) || other.couponId == couponId)&&const DeepCollectionEquality().equals(other._paymentLogs, _paymentLogs)&&const DeepCollectionEquality().equals(other.guestDetailsList, guestDetailsList)&&(identical(other.userVisited, userVisited) || other.userVisited == userVisited)&&const DeepCollectionEquality().equals(other.cancellationDetails, cancellationDetails)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.bookingMappedTo, bookingMappedTo) || other.bookingMappedTo == bookingMappedTo)&&const DeepCollectionEquality().equals(other._userBookings, _userBookings));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hashAll([runtimeType,id,status,userId,outletId,tableId,seatId,bookingType,bookingOTP,paymentType,orderId,paymentId,checkIn,checkOut,const DeepCollectionEquality().hash(bookingHours),const DeepCollectionEquality().hash(baseCharges),const DeepCollectionEquality().hash(professionalCharges),const DeepCollectionEquality().hash(amount),const DeepCollectionEquality().hash(discount),const DeepCollectionEquality().hash(charges),const DeepCollectionEquality().hash(subTotal),const DeepCollectionEquality().hash(refundedAmount),const DeepCollectionEquality().hash(_logs),couponId,const DeepCollectionEquality().hash(_paymentLogs),const DeepCollectionEquality().hash(guestDetailsList),userVisited,const DeepCollectionEquality().hash(cancellationDetails),createdAt,updatedAt,bookingMappedTo,const DeepCollectionEquality().hash(_userBookings)]);
+int get hashCode => Object.hashAll([runtimeType,id,status,userId,outletId,tableId,seatId,const DeepCollectionEquality().hash(_seatIds),bookingType,bookingOTP,paymentType,orderId,paymentId,checkIn,checkOut,const DeepCollectionEquality().hash(bookingHours),const DeepCollectionEquality().hash(baseCharges),const DeepCollectionEquality().hash(professionalCharges),const DeepCollectionEquality().hash(amount),const DeepCollectionEquality().hash(discount),const DeepCollectionEquality().hash(charges),const DeepCollectionEquality().hash(subTotal),const DeepCollectionEquality().hash(refundedAmount),const DeepCollectionEquality().hash(_logs),couponId,const DeepCollectionEquality().hash(_paymentLogs),const DeepCollectionEquality().hash(guestDetailsList),userVisited,const DeepCollectionEquality().hash(cancellationDetails),createdAt,updatedAt,bookingMappedTo,const DeepCollectionEquality().hash(_userBookings)]);
 
 @override
 String toString() {
-  return 'BookingModel(id: $id, status: $status, userId: $userId, outletId: $outletId, tableId: $tableId, seatId: $seatId, bookingType: $bookingType, bookingOTP: $bookingOTP, paymentType: $paymentType, orderId: $orderId, paymentId: $paymentId, checkIn: $checkIn, checkOut: $checkOut, bookingHours: $bookingHours, baseCharges: $baseCharges, professionalCharges: $professionalCharges, amount: $amount, discount: $discount, charges: $charges, subTotal: $subTotal, refundedAmount: $refundedAmount, logs: $logs, couponId: $couponId, paymentLogs: $paymentLogs, guestDetailsList: $guestDetailsList, userVisited: $userVisited, cancellationDetails: $cancellationDetails, createdAt: $createdAt, updatedAt: $updatedAt, bookingMappedTo: $bookingMappedTo, userBookings: $userBookings)';
+  return 'BookingModel(id: $id, status: $status, userId: $userId, outletId: $outletId, tableId: $tableId, seatId: $seatId, seatIds: $seatIds, bookingType: $bookingType, bookingOTP: $bookingOTP, paymentType: $paymentType, orderId: $orderId, paymentId: $paymentId, checkIn: $checkIn, checkOut: $checkOut, bookingHours: $bookingHours, baseCharges: $baseCharges, professionalCharges: $professionalCharges, amount: $amount, discount: $discount, charges: $charges, subTotal: $subTotal, refundedAmount: $refundedAmount, logs: $logs, couponId: $couponId, paymentLogs: $paymentLogs, guestDetailsList: $guestDetailsList, userVisited: $userVisited, cancellationDetails: $cancellationDetails, createdAt: $createdAt, updatedAt: $updatedAt, bookingMappedTo: $bookingMappedTo, userBookings: $userBookings)';
 }
 
 
@@ -2139,7 +2160,7 @@ abstract mixin class _$BookingModelCopyWith<$Res> implements $BookingModelCopyWi
   factory _$BookingModelCopyWith(_BookingModel value, $Res Function(_BookingModel) _then) = __$BookingModelCopyWithImpl;
 @override @useResult
 $Res call({
-@JsonKey(name: '_id') String? id, String? status, UserModel? userId, OutletModel? outletId, TableModel? tableId, String? seatId, String? bookingType, int? bookingOTP, String? paymentType, String? orderId, String? paymentId, String? checkIn, String? checkOut, dynamic bookingHours, dynamic baseCharges, dynamic professionalCharges, dynamic amount, dynamic discount, dynamic charges, dynamic subTotal, dynamic refundedAmount, List<BookingLog>? logs, String? couponId, List<dynamic>? paymentLogs, dynamic guestDetailsList, bool? userVisited, dynamic cancellationDetails, String? createdAt, String? updatedAt, BookingModel? bookingMappedTo, List<BookingModel>? userBookings
+@JsonKey(name: '_id') String? id, String? status, UserModel? userId, OutletModel? outletId, TableModel? tableId, String? seatId, List<dynamic>? seatIds, String? bookingType, int? bookingOTP, String? paymentType, String? orderId, String? paymentId, String? checkIn, String? checkOut, dynamic bookingHours, dynamic baseCharges, dynamic professionalCharges, dynamic amount, dynamic discount, dynamic charges, dynamic subTotal, dynamic refundedAmount, List<BookingLog>? logs, String? couponId, List<dynamic>? paymentLogs, dynamic guestDetailsList, bool? userVisited, dynamic cancellationDetails, String? createdAt, String? updatedAt, BookingModel? bookingMappedTo, List<BookingModel>? userBookings
 });
 
 
@@ -2156,7 +2177,7 @@ class __$BookingModelCopyWithImpl<$Res>
 
 /// Create a copy of BookingModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = freezed,Object? status = freezed,Object? userId = freezed,Object? outletId = freezed,Object? tableId = freezed,Object? seatId = freezed,Object? bookingType = freezed,Object? bookingOTP = freezed,Object? paymentType = freezed,Object? orderId = freezed,Object? paymentId = freezed,Object? checkIn = freezed,Object? checkOut = freezed,Object? bookingHours = freezed,Object? baseCharges = freezed,Object? professionalCharges = freezed,Object? amount = freezed,Object? discount = freezed,Object? charges = freezed,Object? subTotal = freezed,Object? refundedAmount = freezed,Object? logs = freezed,Object? couponId = freezed,Object? paymentLogs = freezed,Object? guestDetailsList = freezed,Object? userVisited = freezed,Object? cancellationDetails = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,Object? bookingMappedTo = freezed,Object? userBookings = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = freezed,Object? status = freezed,Object? userId = freezed,Object? outletId = freezed,Object? tableId = freezed,Object? seatId = freezed,Object? seatIds = freezed,Object? bookingType = freezed,Object? bookingOTP = freezed,Object? paymentType = freezed,Object? orderId = freezed,Object? paymentId = freezed,Object? checkIn = freezed,Object? checkOut = freezed,Object? bookingHours = freezed,Object? baseCharges = freezed,Object? professionalCharges = freezed,Object? amount = freezed,Object? discount = freezed,Object? charges = freezed,Object? subTotal = freezed,Object? refundedAmount = freezed,Object? logs = freezed,Object? couponId = freezed,Object? paymentLogs = freezed,Object? guestDetailsList = freezed,Object? userVisited = freezed,Object? cancellationDetails = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,Object? bookingMappedTo = freezed,Object? userBookings = freezed,}) {
   return _then(_BookingModel(
 id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String?,status: freezed == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
@@ -2164,7 +2185,8 @@ as String?,userId: freezed == userId ? _self.userId : userId // ignore: cast_nul
 as UserModel?,outletId: freezed == outletId ? _self.outletId : outletId // ignore: cast_nullable_to_non_nullable
 as OutletModel?,tableId: freezed == tableId ? _self.tableId : tableId // ignore: cast_nullable_to_non_nullable
 as TableModel?,seatId: freezed == seatId ? _self.seatId : seatId // ignore: cast_nullable_to_non_nullable
-as String?,bookingType: freezed == bookingType ? _self.bookingType : bookingType // ignore: cast_nullable_to_non_nullable
+as String?,seatIds: freezed == seatIds ? _self._seatIds : seatIds // ignore: cast_nullable_to_non_nullable
+as List<dynamic>?,bookingType: freezed == bookingType ? _self.bookingType : bookingType // ignore: cast_nullable_to_non_nullable
 as String?,bookingOTP: freezed == bookingOTP ? _self.bookingOTP : bookingOTP // ignore: cast_nullable_to_non_nullable
 as int?,paymentType: freezed == paymentType ? _self.paymentType : paymentType // ignore: cast_nullable_to_non_nullable
 as String?,orderId: freezed == orderId ? _self.orderId : orderId // ignore: cast_nullable_to_non_nullable
