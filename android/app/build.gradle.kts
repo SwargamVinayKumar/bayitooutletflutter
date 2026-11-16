@@ -29,7 +29,7 @@ android {
     // JKS signing configuration
     signingConfigs {
         create("release") {
-            storeFile = file("C:/FlutterProjects/Bayito/bayitooutletflutter/android/upload-keystore.jks")
+            storeFile = file("/Users/admin/Bayito/bayitooutletflutter/android/upload-keystore.jks")
             storePassword = "Bayito@123"
             keyAlias = "bayitoBayito@123"
             keyPassword = "Bayito@123"
