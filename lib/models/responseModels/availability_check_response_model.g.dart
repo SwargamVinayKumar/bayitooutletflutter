@@ -51,10 +51,10 @@ Map<String, dynamic> _$AvailabilityCheckDataToJson(
 };
 
 _TimeRange _$TimeRangeFromJson(Map<String, dynamic> json) => _TimeRange(
-  start: json['start'] as String?,
-  end: json['end'] as String?,
-  startFormatted: json['startFormatted'] as String?,
-  endFormatted: json['endFormatted'] as String?,
+  start: json['start'],
+  end: json['end'],
+  startFormatted: json['startFormatted'],
+  endFormatted: json['endFormatted'],
 );
 
 Map<String, dynamic> _$TimeRangeToJson(_TimeRange instance) =>
@@ -67,11 +67,11 @@ Map<String, dynamic> _$TimeRangeToJson(_TimeRange instance) =>
 
 _AvailabilitySummary _$AvailabilitySummaryFromJson(Map<String, dynamic> json) =>
     _AvailabilitySummary(
-      totalTables: (json['totalTables'] as num?)?.toInt(),
-      totalSeats: (json['totalSeats'] as num?)?.toInt(),
-      availableSeats: (json['availableSeats'] as num?)?.toInt(),
-      occupiedSeats: (json['occupiedSeats'] as num?)?.toInt(),
-      overallOccupancyRate: json['overallOccupancyRate'] as String?,
+      totalTables: json['totalTables'],
+      totalSeats: json['totalSeats'],
+      availableSeats: json['availableSeats'],
+      occupiedSeats: json['occupiedSeats'],
+      overallOccupancyRate: json['overallOccupancyRate'],
     );
 
 Map<String, dynamic> _$AvailabilitySummaryToJson(
@@ -86,15 +86,15 @@ Map<String, dynamic> _$AvailabilitySummaryToJson(
 
 _AvailabilityTable _$AvailabilityTableFromJson(Map<String, dynamic> json) =>
     _AvailabilityTable(
-      tableId: json['tableId'] as String?,
-      tableNumber: json['tableNumber'] as String?,
-      seatType: json['seatType'] as String?,
-      seatCapacity: (json['seatCapacity'] as num?)?.toInt(),
-      isGloballyAvailable: json['isGloballyAvailable'] as bool?,
-      totalSeats: (json['totalSeats'] as num?)?.toInt(),
-      availableSeats: (json['availableSeats'] as num?)?.toInt(),
-      occupiedSeats: (json['occupiedSeats'] as num?)?.toInt(),
-      occupancyRate: json['occupancyRate'] as String?,
+      tableId: json['tableId'],
+      tableNumber: json['tableNumber'],
+      seatType: json['seatType'],
+      seatCapacity: json['seatCapacity'],
+      isGloballyAvailable: json['isGloballyAvailable'],
+      totalSeats: json['totalSeats'],
+      availableSeats: json['availableSeats'],
+      occupiedSeats: json['occupiedSeats'],
+      occupancyRate: json['occupancyRate'],
       seats: (json['seats'] as List<dynamic>?)
           ?.map((e) => AvailabilitySeat.fromJson(e as Map<String, dynamic>))
           .toList(),
@@ -116,23 +116,23 @@ Map<String, dynamic> _$AvailabilityTableToJson(_AvailabilityTable instance) =>
 
 _AvailabilitySeat _$AvailabilitySeatFromJson(Map<String, dynamic> json) =>
     _AvailabilitySeat(
-      seatId: json['seatId'] as String?,
-      seatNumber: json['seatNumber'] as String?,
-      seatType: json['seatType'] as String?,
+      seatId: json['seatId'],
+      seatNumber: json['seatNumber'],
+      seatType: json['seatType'],
       charges: json['charges'] == null
           ? null
           : AvailabilityCharges.fromJson(
               json['charges'] as Map<String, dynamic>,
             ),
-      isGloballyAvailable: json['isGloballyAvailable'] as bool?,
-      isAvailable: json['isAvailable'] as bool?,
+      isGloballyAvailable: json['isGloballyAvailable'],
+      isAvailable: json['isAvailable'],
       bookedSlots: json['bookedSlots'] as List<dynamic>?,
       availableSlots: (json['availableSlots'] as List<dynamic>?)
           ?.map((e) => AvailableSlot.fromJson(e as Map<String, dynamic>))
           .toList(),
       bookedHours: json['bookedHours'],
       availableHours: json['availableHours'],
-      occupancyPercentage: json['occupancyPercentage'] as String?,
+      occupancyPercentage: json['occupancyPercentage'],
     );
 
 Map<String, dynamic> _$AvailabilitySeatToJson(_AvailabilitySeat instance) =>
@@ -152,10 +152,10 @@ Map<String, dynamic> _$AvailabilitySeatToJson(_AvailabilitySeat instance) =>
 
 _AvailabilityCharges _$AvailabilityChargesFromJson(Map<String, dynamic> json) =>
     _AvailabilityCharges(
-      perHour: (json['perHour'] as num?)?.toInt(),
+      perHour: json['perHour'],
       id: json['_id'] as String?,
-      createdAt: json['createdAt'] as String?,
-      updatedAt: json['updatedAt'] as String?,
+      createdAt: json['createdAt'],
+      updatedAt: json['updatedAt'],
     );
 
 Map<String, dynamic> _$AvailabilityChargesToJson(
@@ -169,10 +169,10 @@ Map<String, dynamic> _$AvailabilityChargesToJson(
 
 _AvailableSlot _$AvailableSlotFromJson(Map<String, dynamic> json) =>
     _AvailableSlot(
-      start: json['start'] as String?,
-      end: json['end'] as String?,
-      startFormatted: json['startFormatted'] as String?,
-      endFormatted: json['endFormatted'] as String?,
+      start: json['start'],
+      end: json['end'],
+      startFormatted: json['startFormatted'],
+      endFormatted: json['endFormatted'],
       durationHours: json['durationHours'],
     );
 

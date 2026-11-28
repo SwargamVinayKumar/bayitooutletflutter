@@ -37,9 +37,11 @@ class SeatAvailabilityBottomSheet extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                "Table ${table.tableNumber} - Seats",
-                style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+              Flexible(
+                child: Text(
+                  "${table.tableNumber} - Seats",
+                  style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                ),
               ),
               IconButton(
                 onPressed: () => Get.back(),

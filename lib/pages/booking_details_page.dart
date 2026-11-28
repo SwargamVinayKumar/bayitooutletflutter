@@ -102,7 +102,7 @@ class BookingDetailsPage extends StatelessWidget {
                                 BookingDetailItem(
                                   icon: Icons.table_restaurant_outlined,
                                   title: "Table",
-                                  value: "Table ${booking.tableId?.tableNumber ?? ''} (${booking.tableId?.seatType ?? ''})",
+                                  value: "${booking.tableId?.tableNumber ?? ''} (${booking.tableId?.seatType ?? ''})",
                                 ),
                                 const Divider(height: 1),
                                 BookingDetailItem(

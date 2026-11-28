@@ -59,18 +59,18 @@ class _BookingPageState extends State<BookingPage> {
                         ),
                       ),
                     ),
-                    Container(
-                      width: 42,
-                      height: 42,
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: IconButton(
-                        onPressed: () {},
-                        icon: const Icon(Icons.search),
-                      ),
-                    ),
+                    // Container(
+                    //   width: 42,
+                    //   height: 42,
+                    //   decoration: BoxDecoration(
+                    //     color: Colors.white,
+                    //     borderRadius: BorderRadius.circular(12),
+                    //   ),
+                    //   child: IconButton(
+                    //     onPressed: () {},
+                    //     icon: const Icon(Icons.search),
+                    //   ),
+                    // ),
                   ],
                 ),
               ),

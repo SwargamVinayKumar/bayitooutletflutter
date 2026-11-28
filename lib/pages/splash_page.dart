@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 
 import '../models/requestModels/auth_request_model.dart';
 import '../utils/auth_utils.dart';
+import '../utils/snack_bar_extension.dart';
 import '../viewModel/auth_view_model.dart';
 
 
@@ -33,23 +34,19 @@ class _SplashPageState extends State<SplashPage> {
         // Future.delayed(const Duration(seconds: 2), () { Get.offAll(() =>  const MainPage()); });
       },
       child: Scaffold(
-        backgroundColor: CustomColors.secondary,
-        body: Column(
-          children: [
-            Expanded(
-              child: Center(
-                child: Image.asset(
-                  'assets/images/bayitoLogo.png',
-                  width: 220,
-                  fit: BoxFit.contain,
-                ),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.all(20),
-              child: ProgressDialog(),
-            )
-          ],
+        backgroundColor: CustomColors.primary,
+        body: Center(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Spacer(),
+              Image.asset("assets/images/bayitoLogo2.png",width: 200,height: 100,),
+              const Spacer(),
+              const SizedBox(width: 20,height: 20,child: CircularProgressIndicator(color: CustomColors.secondary,strokeWidth: 1,)),
+              const SizedBox(width: 20,height: 20)
+            ],
+          ),
         ),
       ),
     );

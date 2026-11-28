@@ -31,7 +31,7 @@ class QuickActionCard extends StatelessWidget {
           color: isSelected == true ? CustomColors.secondary : Colors.white,
           borderRadius: BorderRadius.circular(18),
           border: Border.all(
-            color: Colors.grey.shade200,
+            color: Colors.white,
           ),
           boxShadow: [
             BoxShadow(
@@ -71,7 +71,7 @@ class QuickActionCard extends StatelessWidget {
               style:  TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w600,
-                color: isSelected == true ? CustomColors.primary : Color(0xff2F2F2F),
+                color: isSelected == true ? CustomColors.primary :  Color(0xff2F2F2F),
                 height: 1.4,
               ),
             ),

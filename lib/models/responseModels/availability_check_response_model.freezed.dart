@@ -639,7 +639,7 @@ $AvailabilitySummaryCopyWith<$Res>? get summary {
 /// @nodoc
 mixin _$TimeRange {
 
- String? get start; String? get end; String? get startFormatted; String? get endFormatted;
+ dynamic get start; dynamic get end; dynamic get startFormatted; dynamic get endFormatted;
 /// Create a copy of TimeRange
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -652,12 +652,12 @@ $TimeRangeCopyWith<TimeRange> get copyWith => _$TimeRangeCopyWithImpl<TimeRange>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TimeRange&&(identical(other.start, start) || other.start == start)&&(identical(other.end, end) || other.end == end)&&(identical(other.startFormatted, startFormatted) || other.startFormatted == startFormatted)&&(identical(other.endFormatted, endFormatted) || other.endFormatted == endFormatted));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TimeRange&&const DeepCollectionEquality().equals(other.start, start)&&const DeepCollectionEquality().equals(other.end, end)&&const DeepCollectionEquality().equals(other.startFormatted, startFormatted)&&const DeepCollectionEquality().equals(other.endFormatted, endFormatted));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,start,end,startFormatted,endFormatted);
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(start),const DeepCollectionEquality().hash(end),const DeepCollectionEquality().hash(startFormatted),const DeepCollectionEquality().hash(endFormatted));
 
 @override
 String toString() {
@@ -672,7 +672,7 @@ abstract mixin class $TimeRangeCopyWith<$Res>  {
   factory $TimeRangeCopyWith(TimeRange value, $Res Function(TimeRange) _then) = _$TimeRangeCopyWithImpl;
 @useResult
 $Res call({
- String? start, String? end, String? startFormatted, String? endFormatted
+ dynamic start, dynamic end, dynamic startFormatted, dynamic endFormatted
 });
 
 
@@ -692,10 +692,10 @@ class _$TimeRangeCopyWithImpl<$Res>
 @pragma('vm:prefer-inline') @override $Res call({Object? start = freezed,Object? end = freezed,Object? startFormatted = freezed,Object? endFormatted = freezed,}) {
   return _then(_self.copyWith(
 start: freezed == start ? _self.start : start // ignore: cast_nullable_to_non_nullable
-as String?,end: freezed == end ? _self.end : end // ignore: cast_nullable_to_non_nullable
-as String?,startFormatted: freezed == startFormatted ? _self.startFormatted : startFormatted // ignore: cast_nullable_to_non_nullable
-as String?,endFormatted: freezed == endFormatted ? _self.endFormatted : endFormatted // ignore: cast_nullable_to_non_nullable
-as String?,
+as dynamic,end: freezed == end ? _self.end : end // ignore: cast_nullable_to_non_nullable
+as dynamic,startFormatted: freezed == startFormatted ? _self.startFormatted : startFormatted // ignore: cast_nullable_to_non_nullable
+as dynamic,endFormatted: freezed == endFormatted ? _self.endFormatted : endFormatted // ignore: cast_nullable_to_non_nullable
+as dynamic,
   ));
 }
 
@@ -780,7 +780,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? start,  String? end,  String? startFormatted,  String? endFormatted)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( dynamic start,  dynamic end,  dynamic startFormatted,  dynamic endFormatted)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _TimeRange() when $default != null:
 return $default(_that.start,_that.end,_that.startFormatted,_that.endFormatted);case _:
@@ -801,7 +801,7 @@ return $default(_that.start,_that.end,_that.startFormatted,_that.endFormatted);c
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? start,  String? end,  String? startFormatted,  String? endFormatted)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( dynamic start,  dynamic end,  dynamic startFormatted,  dynamic endFormatted)  $default,) {final _that = this;
 switch (_that) {
 case _TimeRange():
 return $default(_that.start,_that.end,_that.startFormatted,_that.endFormatted);case _:
@@ -821,7 +821,7 @@ return $default(_that.start,_that.end,_that.startFormatted,_that.endFormatted);c
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? start,  String? end,  String? startFormatted,  String? endFormatted)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( dynamic start,  dynamic end,  dynamic startFormatted,  dynamic endFormatted)?  $default,) {final _that = this;
 switch (_that) {
 case _TimeRange() when $default != null:
 return $default(_that.start,_that.end,_that.startFormatted,_that.endFormatted);case _:
@@ -839,10 +839,10 @@ class _TimeRange implements TimeRange {
   const _TimeRange({this.start, this.end, this.startFormatted, this.endFormatted});
   factory _TimeRange.fromJson(Map<String, dynamic> json) => _$TimeRangeFromJson(json);
 
-@override final  String? start;
-@override final  String? end;
-@override final  String? startFormatted;
-@override final  String? endFormatted;
+@override final  dynamic start;
+@override final  dynamic end;
+@override final  dynamic startFormatted;
+@override final  dynamic endFormatted;
 
 /// Create a copy of TimeRange
 /// with the given fields replaced by the non-null parameter values.
@@ -857,12 +857,12 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TimeRange&&(identical(other.start, start) || other.start == start)&&(identical(other.end, end) || other.end == end)&&(identical(other.startFormatted, startFormatted) || other.startFormatted == startFormatted)&&(identical(other.endFormatted, endFormatted) || other.endFormatted == endFormatted));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TimeRange&&const DeepCollectionEquality().equals(other.start, start)&&const DeepCollectionEquality().equals(other.end, end)&&const DeepCollectionEquality().equals(other.startFormatted, startFormatted)&&const DeepCollectionEquality().equals(other.endFormatted, endFormatted));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,start,end,startFormatted,endFormatted);
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(start),const DeepCollectionEquality().hash(end),const DeepCollectionEquality().hash(startFormatted),const DeepCollectionEquality().hash(endFormatted));
 
 @override
 String toString() {
@@ -877,7 +877,7 @@ abstract mixin class _$TimeRangeCopyWith<$Res> implements $TimeRangeCopyWith<$Re
   factory _$TimeRangeCopyWith(_TimeRange value, $Res Function(_TimeRange) _then) = __$TimeRangeCopyWithImpl;
 @override @useResult
 $Res call({
- String? start, String? end, String? startFormatted, String? endFormatted
+ dynamic start, dynamic end, dynamic startFormatted, dynamic endFormatted
 });
 
 
@@ -897,10 +897,10 @@ class __$TimeRangeCopyWithImpl<$Res>
 @override @pragma('vm:prefer-inline') $Res call({Object? start = freezed,Object? end = freezed,Object? startFormatted = freezed,Object? endFormatted = freezed,}) {
   return _then(_TimeRange(
 start: freezed == start ? _self.start : start // ignore: cast_nullable_to_non_nullable
-as String?,end: freezed == end ? _self.end : end // ignore: cast_nullable_to_non_nullable
-as String?,startFormatted: freezed == startFormatted ? _self.startFormatted : startFormatted // ignore: cast_nullable_to_non_nullable
-as String?,endFormatted: freezed == endFormatted ? _self.endFormatted : endFormatted // ignore: cast_nullable_to_non_nullable
-as String?,
+as dynamic,end: freezed == end ? _self.end : end // ignore: cast_nullable_to_non_nullable
+as dynamic,startFormatted: freezed == startFormatted ? _self.startFormatted : startFormatted // ignore: cast_nullable_to_non_nullable
+as dynamic,endFormatted: freezed == endFormatted ? _self.endFormatted : endFormatted // ignore: cast_nullable_to_non_nullable
+as dynamic,
   ));
 }
 
@@ -911,7 +911,7 @@ as String?,
 /// @nodoc
 mixin _$AvailabilitySummary {
 
- int? get totalTables; int? get totalSeats; int? get availableSeats; int? get occupiedSeats; String? get overallOccupancyRate;
+ dynamic get totalTables; dynamic get totalSeats; dynamic get availableSeats; dynamic get occupiedSeats; dynamic get overallOccupancyRate;
 /// Create a copy of AvailabilitySummary
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -924,12 +924,12 @@ $AvailabilitySummaryCopyWith<AvailabilitySummary> get copyWith => _$Availability
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AvailabilitySummary&&(identical(other.totalTables, totalTables) || other.totalTables == totalTables)&&(identical(other.totalSeats, totalSeats) || other.totalSeats == totalSeats)&&(identical(other.availableSeats, availableSeats) || other.availableSeats == availableSeats)&&(identical(other.occupiedSeats, occupiedSeats) || other.occupiedSeats == occupiedSeats)&&(identical(other.overallOccupancyRate, overallOccupancyRate) || other.overallOccupancyRate == overallOccupancyRate));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AvailabilitySummary&&const DeepCollectionEquality().equals(other.totalTables, totalTables)&&const DeepCollectionEquality().equals(other.totalSeats, totalSeats)&&const DeepCollectionEquality().equals(other.availableSeats, availableSeats)&&const DeepCollectionEquality().equals(other.occupiedSeats, occupiedSeats)&&const DeepCollectionEquality().equals(other.overallOccupancyRate, overallOccupancyRate));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,totalTables,totalSeats,availableSeats,occupiedSeats,overallOccupancyRate);
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(totalTables),const DeepCollectionEquality().hash(totalSeats),const DeepCollectionEquality().hash(availableSeats),const DeepCollectionEquality().hash(occupiedSeats),const DeepCollectionEquality().hash(overallOccupancyRate));
 
 @override
 String toString() {
@@ -944,7 +944,7 @@ abstract mixin class $AvailabilitySummaryCopyWith<$Res>  {
   factory $AvailabilitySummaryCopyWith(AvailabilitySummary value, $Res Function(AvailabilitySummary) _then) = _$AvailabilitySummaryCopyWithImpl;
 @useResult
 $Res call({
- int? totalTables, int? totalSeats, int? availableSeats, int? occupiedSeats, String? overallOccupancyRate
+ dynamic totalTables, dynamic totalSeats, dynamic availableSeats, dynamic occupiedSeats, dynamic overallOccupancyRate
 });
 
 
@@ -964,11 +964,11 @@ class _$AvailabilitySummaryCopyWithImpl<$Res>
 @pragma('vm:prefer-inline') @override $Res call({Object? totalTables = freezed,Object? totalSeats = freezed,Object? availableSeats = freezed,Object? occupiedSeats = freezed,Object? overallOccupancyRate = freezed,}) {
   return _then(_self.copyWith(
 totalTables: freezed == totalTables ? _self.totalTables : totalTables // ignore: cast_nullable_to_non_nullable
-as int?,totalSeats: freezed == totalSeats ? _self.totalSeats : totalSeats // ignore: cast_nullable_to_non_nullable
-as int?,availableSeats: freezed == availableSeats ? _self.availableSeats : availableSeats // ignore: cast_nullable_to_non_nullable
-as int?,occupiedSeats: freezed == occupiedSeats ? _self.occupiedSeats : occupiedSeats // ignore: cast_nullable_to_non_nullable
-as int?,overallOccupancyRate: freezed == overallOccupancyRate ? _self.overallOccupancyRate : overallOccupancyRate // ignore: cast_nullable_to_non_nullable
-as String?,
+as dynamic,totalSeats: freezed == totalSeats ? _self.totalSeats : totalSeats // ignore: cast_nullable_to_non_nullable
+as dynamic,availableSeats: freezed == availableSeats ? _self.availableSeats : availableSeats // ignore: cast_nullable_to_non_nullable
+as dynamic,occupiedSeats: freezed == occupiedSeats ? _self.occupiedSeats : occupiedSeats // ignore: cast_nullable_to_non_nullable
+as dynamic,overallOccupancyRate: freezed == overallOccupancyRate ? _self.overallOccupancyRate : overallOccupancyRate // ignore: cast_nullable_to_non_nullable
+as dynamic,
   ));
 }
 
@@ -1053,7 +1053,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int? totalTables,  int? totalSeats,  int? availableSeats,  int? occupiedSeats,  String? overallOccupancyRate)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( dynamic totalTables,  dynamic totalSeats,  dynamic availableSeats,  dynamic occupiedSeats,  dynamic overallOccupancyRate)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _AvailabilitySummary() when $default != null:
 return $default(_that.totalTables,_that.totalSeats,_that.availableSeats,_that.occupiedSeats,_that.overallOccupancyRate);case _:
@@ -1074,7 +1074,7 @@ return $default(_that.totalTables,_that.totalSeats,_that.availableSeats,_that.oc
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int? totalTables,  int? totalSeats,  int? availableSeats,  int? occupiedSeats,  String? overallOccupancyRate)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( dynamic totalTables,  dynamic totalSeats,  dynamic availableSeats,  dynamic occupiedSeats,  dynamic overallOccupancyRate)  $default,) {final _that = this;
 switch (_that) {
 case _AvailabilitySummary():
 return $default(_that.totalTables,_that.totalSeats,_that.availableSeats,_that.occupiedSeats,_that.overallOccupancyRate);case _:
@@ -1094,7 +1094,7 @@ return $default(_that.totalTables,_that.totalSeats,_that.availableSeats,_that.oc
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int? totalTables,  int? totalSeats,  int? availableSeats,  int? occupiedSeats,  String? overallOccupancyRate)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( dynamic totalTables,  dynamic totalSeats,  dynamic availableSeats,  dynamic occupiedSeats,  dynamic overallOccupancyRate)?  $default,) {final _that = this;
 switch (_that) {
 case _AvailabilitySummary() when $default != null:
 return $default(_that.totalTables,_that.totalSeats,_that.availableSeats,_that.occupiedSeats,_that.overallOccupancyRate);case _:
@@ -1112,11 +1112,11 @@ class _AvailabilitySummary implements AvailabilitySummary {
   const _AvailabilitySummary({this.totalTables, this.totalSeats, this.availableSeats, this.occupiedSeats, this.overallOccupancyRate});
   factory _AvailabilitySummary.fromJson(Map<String, dynamic> json) => _$AvailabilitySummaryFromJson(json);
 
-@override final  int? totalTables;
-@override final  int? totalSeats;
-@override final  int? availableSeats;
-@override final  int? occupiedSeats;
-@override final  String? overallOccupancyRate;
+@override final  dynamic totalTables;
+@override final  dynamic totalSeats;
+@override final  dynamic availableSeats;
+@override final  dynamic occupiedSeats;
+@override final  dynamic overallOccupancyRate;
 
 /// Create a copy of AvailabilitySummary
 /// with the given fields replaced by the non-null parameter values.
@@ -1131,12 +1131,12 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AvailabilitySummary&&(identical(other.totalTables, totalTables) || other.totalTables == totalTables)&&(identical(other.totalSeats, totalSeats) || other.totalSeats == totalSeats)&&(identical(other.availableSeats, availableSeats) || other.availableSeats == availableSeats)&&(identical(other.occupiedSeats, occupiedSeats) || other.occupiedSeats == occupiedSeats)&&(identical(other.overallOccupancyRate, overallOccupancyRate) || other.overallOccupancyRate == overallOccupancyRate));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AvailabilitySummary&&const DeepCollectionEquality().equals(other.totalTables, totalTables)&&const DeepCollectionEquality().equals(other.totalSeats, totalSeats)&&const DeepCollectionEquality().equals(other.availableSeats, availableSeats)&&const DeepCollectionEquality().equals(other.occupiedSeats, occupiedSeats)&&const DeepCollectionEquality().equals(other.overallOccupancyRate, overallOccupancyRate));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,totalTables,totalSeats,availableSeats,occupiedSeats,overallOccupancyRate);
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(totalTables),const DeepCollectionEquality().hash(totalSeats),const DeepCollectionEquality().hash(availableSeats),const DeepCollectionEquality().hash(occupiedSeats),const DeepCollectionEquality().hash(overallOccupancyRate));
 
 @override
 String toString() {
@@ -1151,7 +1151,7 @@ abstract mixin class _$AvailabilitySummaryCopyWith<$Res> implements $Availabilit
   factory _$AvailabilitySummaryCopyWith(_AvailabilitySummary value, $Res Function(_AvailabilitySummary) _then) = __$AvailabilitySummaryCopyWithImpl;
 @override @useResult
 $Res call({
- int? totalTables, int? totalSeats, int? availableSeats, int? occupiedSeats, String? overallOccupancyRate
+ dynamic totalTables, dynamic totalSeats, dynamic availableSeats, dynamic occupiedSeats, dynamic overallOccupancyRate
 });
 
 
@@ -1171,11 +1171,11 @@ class __$AvailabilitySummaryCopyWithImpl<$Res>
 @override @pragma('vm:prefer-inline') $Res call({Object? totalTables = freezed,Object? totalSeats = freezed,Object? availableSeats = freezed,Object? occupiedSeats = freezed,Object? overallOccupancyRate = freezed,}) {
   return _then(_AvailabilitySummary(
 totalTables: freezed == totalTables ? _self.totalTables : totalTables // ignore: cast_nullable_to_non_nullable
-as int?,totalSeats: freezed == totalSeats ? _self.totalSeats : totalSeats // ignore: cast_nullable_to_non_nullable
-as int?,availableSeats: freezed == availableSeats ? _self.availableSeats : availableSeats // ignore: cast_nullable_to_non_nullable
-as int?,occupiedSeats: freezed == occupiedSeats ? _self.occupiedSeats : occupiedSeats // ignore: cast_nullable_to_non_nullable
-as int?,overallOccupancyRate: freezed == overallOccupancyRate ? _self.overallOccupancyRate : overallOccupancyRate // ignore: cast_nullable_to_non_nullable
-as String?,
+as dynamic,totalSeats: freezed == totalSeats ? _self.totalSeats : totalSeats // ignore: cast_nullable_to_non_nullable
+as dynamic,availableSeats: freezed == availableSeats ? _self.availableSeats : availableSeats // ignore: cast_nullable_to_non_nullable
+as dynamic,occupiedSeats: freezed == occupiedSeats ? _self.occupiedSeats : occupiedSeats // ignore: cast_nullable_to_non_nullable
+as dynamic,overallOccupancyRate: freezed == overallOccupancyRate ? _self.overallOccupancyRate : overallOccupancyRate // ignore: cast_nullable_to_non_nullable
+as dynamic,
   ));
 }
 
@@ -1186,7 +1186,7 @@ as String?,
 /// @nodoc
 mixin _$AvailabilityTable {
 
- String? get tableId; String? get tableNumber; String? get seatType; int? get seatCapacity; bool? get isGloballyAvailable; int? get totalSeats; int? get availableSeats; int? get occupiedSeats; String? get occupancyRate; List<AvailabilitySeat>? get seats;
+ dynamic get tableId; dynamic get tableNumber; dynamic get seatType; dynamic get seatCapacity; dynamic get isGloballyAvailable; dynamic get totalSeats; dynamic get availableSeats; dynamic get occupiedSeats; dynamic get occupancyRate; List<AvailabilitySeat>? get seats;
 /// Create a copy of AvailabilityTable
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1199,12 +1199,12 @@ $AvailabilityTableCopyWith<AvailabilityTable> get copyWith => _$AvailabilityTabl
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AvailabilityTable&&(identical(other.tableId, tableId) || other.tableId == tableId)&&(identical(other.tableNumber, tableNumber) || other.tableNumber == tableNumber)&&(identical(other.seatType, seatType) || other.seatType == seatType)&&(identical(other.seatCapacity, seatCapacity) || other.seatCapacity == seatCapacity)&&(identical(other.isGloballyAvailable, isGloballyAvailable) || other.isGloballyAvailable == isGloballyAvailable)&&(identical(other.totalSeats, totalSeats) || other.totalSeats == totalSeats)&&(identical(other.availableSeats, availableSeats) || other.availableSeats == availableSeats)&&(identical(other.occupiedSeats, occupiedSeats) || other.occupiedSeats == occupiedSeats)&&(identical(other.occupancyRate, occupancyRate) || other.occupancyRate == occupancyRate)&&const DeepCollectionEquality().equals(other.seats, seats));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AvailabilityTable&&const DeepCollectionEquality().equals(other.tableId, tableId)&&const DeepCollectionEquality().equals(other.tableNumber, tableNumber)&&const DeepCollectionEquality().equals(other.seatType, seatType)&&const DeepCollectionEquality().equals(other.seatCapacity, seatCapacity)&&const DeepCollectionEquality().equals(other.isGloballyAvailable, isGloballyAvailable)&&const DeepCollectionEquality().equals(other.totalSeats, totalSeats)&&const DeepCollectionEquality().equals(other.availableSeats, availableSeats)&&const DeepCollectionEquality().equals(other.occupiedSeats, occupiedSeats)&&const DeepCollectionEquality().equals(other.occupancyRate, occupancyRate)&&const DeepCollectionEquality().equals(other.seats, seats));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,tableId,tableNumber,seatType,seatCapacity,isGloballyAvailable,totalSeats,availableSeats,occupiedSeats,occupancyRate,const DeepCollectionEquality().hash(seats));
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(tableId),const DeepCollectionEquality().hash(tableNumber),const DeepCollectionEquality().hash(seatType),const DeepCollectionEquality().hash(seatCapacity),const DeepCollectionEquality().hash(isGloballyAvailable),const DeepCollectionEquality().hash(totalSeats),const DeepCollectionEquality().hash(availableSeats),const DeepCollectionEquality().hash(occupiedSeats),const DeepCollectionEquality().hash(occupancyRate),const DeepCollectionEquality().hash(seats));
 
 @override
 String toString() {
@@ -1219,7 +1219,7 @@ abstract mixin class $AvailabilityTableCopyWith<$Res>  {
   factory $AvailabilityTableCopyWith(AvailabilityTable value, $Res Function(AvailabilityTable) _then) = _$AvailabilityTableCopyWithImpl;
 @useResult
 $Res call({
- String? tableId, String? tableNumber, String? seatType, int? seatCapacity, bool? isGloballyAvailable, int? totalSeats, int? availableSeats, int? occupiedSeats, String? occupancyRate, List<AvailabilitySeat>? seats
+ dynamic tableId, dynamic tableNumber, dynamic seatType, dynamic seatCapacity, dynamic isGloballyAvailable, dynamic totalSeats, dynamic availableSeats, dynamic occupiedSeats, dynamic occupancyRate, List<AvailabilitySeat>? seats
 });
 
 
@@ -1239,15 +1239,15 @@ class _$AvailabilityTableCopyWithImpl<$Res>
 @pragma('vm:prefer-inline') @override $Res call({Object? tableId = freezed,Object? tableNumber = freezed,Object? seatType = freezed,Object? seatCapacity = freezed,Object? isGloballyAvailable = freezed,Object? totalSeats = freezed,Object? availableSeats = freezed,Object? occupiedSeats = freezed,Object? occupancyRate = freezed,Object? seats = freezed,}) {
   return _then(_self.copyWith(
 tableId: freezed == tableId ? _self.tableId : tableId // ignore: cast_nullable_to_non_nullable
-as String?,tableNumber: freezed == tableNumber ? _self.tableNumber : tableNumber // ignore: cast_nullable_to_non_nullable
-as String?,seatType: freezed == seatType ? _self.seatType : seatType // ignore: cast_nullable_to_non_nullable
-as String?,seatCapacity: freezed == seatCapacity ? _self.seatCapacity : seatCapacity // ignore: cast_nullable_to_non_nullable
-as int?,isGloballyAvailable: freezed == isGloballyAvailable ? _self.isGloballyAvailable : isGloballyAvailable // ignore: cast_nullable_to_non_nullable
-as bool?,totalSeats: freezed == totalSeats ? _self.totalSeats : totalSeats // ignore: cast_nullable_to_non_nullable
-as int?,availableSeats: freezed == availableSeats ? _self.availableSeats : availableSeats // ignore: cast_nullable_to_non_nullable
-as int?,occupiedSeats: freezed == occupiedSeats ? _self.occupiedSeats : occupiedSeats // ignore: cast_nullable_to_non_nullable
-as int?,occupancyRate: freezed == occupancyRate ? _self.occupancyRate : occupancyRate // ignore: cast_nullable_to_non_nullable
-as String?,seats: freezed == seats ? _self.seats : seats // ignore: cast_nullable_to_non_nullable
+as dynamic,tableNumber: freezed == tableNumber ? _self.tableNumber : tableNumber // ignore: cast_nullable_to_non_nullable
+as dynamic,seatType: freezed == seatType ? _self.seatType : seatType // ignore: cast_nullable_to_non_nullable
+as dynamic,seatCapacity: freezed == seatCapacity ? _self.seatCapacity : seatCapacity // ignore: cast_nullable_to_non_nullable
+as dynamic,isGloballyAvailable: freezed == isGloballyAvailable ? _self.isGloballyAvailable : isGloballyAvailable // ignore: cast_nullable_to_non_nullable
+as dynamic,totalSeats: freezed == totalSeats ? _self.totalSeats : totalSeats // ignore: cast_nullable_to_non_nullable
+as dynamic,availableSeats: freezed == availableSeats ? _self.availableSeats : availableSeats // ignore: cast_nullable_to_non_nullable
+as dynamic,occupiedSeats: freezed == occupiedSeats ? _self.occupiedSeats : occupiedSeats // ignore: cast_nullable_to_non_nullable
+as dynamic,occupancyRate: freezed == occupancyRate ? _self.occupancyRate : occupancyRate // ignore: cast_nullable_to_non_nullable
+as dynamic,seats: freezed == seats ? _self.seats : seats // ignore: cast_nullable_to_non_nullable
 as List<AvailabilitySeat>?,
   ));
 }
@@ -1333,7 +1333,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? tableId,  String? tableNumber,  String? seatType,  int? seatCapacity,  bool? isGloballyAvailable,  int? totalSeats,  int? availableSeats,  int? occupiedSeats,  String? occupancyRate,  List<AvailabilitySeat>? seats)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( dynamic tableId,  dynamic tableNumber,  dynamic seatType,  dynamic seatCapacity,  dynamic isGloballyAvailable,  dynamic totalSeats,  dynamic availableSeats,  dynamic occupiedSeats,  dynamic occupancyRate,  List<AvailabilitySeat>? seats)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _AvailabilityTable() when $default != null:
 return $default(_that.tableId,_that.tableNumber,_that.seatType,_that.seatCapacity,_that.isGloballyAvailable,_that.totalSeats,_that.availableSeats,_that.occupiedSeats,_that.occupancyRate,_that.seats);case _:
@@ -1354,7 +1354,7 @@ return $default(_that.tableId,_that.tableNumber,_that.seatType,_that.seatCapacit
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? tableId,  String? tableNumber,  String? seatType,  int? seatCapacity,  bool? isGloballyAvailable,  int? totalSeats,  int? availableSeats,  int? occupiedSeats,  String? occupancyRate,  List<AvailabilitySeat>? seats)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( dynamic tableId,  dynamic tableNumber,  dynamic seatType,  dynamic seatCapacity,  dynamic isGloballyAvailable,  dynamic totalSeats,  dynamic availableSeats,  dynamic occupiedSeats,  dynamic occupancyRate,  List<AvailabilitySeat>? seats)  $default,) {final _that = this;
 switch (_that) {
 case _AvailabilityTable():
 return $default(_that.tableId,_that.tableNumber,_that.seatType,_that.seatCapacity,_that.isGloballyAvailable,_that.totalSeats,_that.availableSeats,_that.occupiedSeats,_that.occupancyRate,_that.seats);case _:
@@ -1374,7 +1374,7 @@ return $default(_that.tableId,_that.tableNumber,_that.seatType,_that.seatCapacit
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? tableId,  String? tableNumber,  String? seatType,  int? seatCapacity,  bool? isGloballyAvailable,  int? totalSeats,  int? availableSeats,  int? occupiedSeats,  String? occupancyRate,  List<AvailabilitySeat>? seats)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( dynamic tableId,  dynamic tableNumber,  dynamic seatType,  dynamic seatCapacity,  dynamic isGloballyAvailable,  dynamic totalSeats,  dynamic availableSeats,  dynamic occupiedSeats,  dynamic occupancyRate,  List<AvailabilitySeat>? seats)?  $default,) {final _that = this;
 switch (_that) {
 case _AvailabilityTable() when $default != null:
 return $default(_that.tableId,_that.tableNumber,_that.seatType,_that.seatCapacity,_that.isGloballyAvailable,_that.totalSeats,_that.availableSeats,_that.occupiedSeats,_that.occupancyRate,_that.seats);case _:
@@ -1392,15 +1392,15 @@ class _AvailabilityTable implements AvailabilityTable {
   const _AvailabilityTable({this.tableId, this.tableNumber, this.seatType, this.seatCapacity, this.isGloballyAvailable, this.totalSeats, this.availableSeats, this.occupiedSeats, this.occupancyRate, final  List<AvailabilitySeat>? seats}): _seats = seats;
   factory _AvailabilityTable.fromJson(Map<String, dynamic> json) => _$AvailabilityTableFromJson(json);
 
-@override final  String? tableId;
-@override final  String? tableNumber;
-@override final  String? seatType;
-@override final  int? seatCapacity;
-@override final  bool? isGloballyAvailable;
-@override final  int? totalSeats;
-@override final  int? availableSeats;
-@override final  int? occupiedSeats;
-@override final  String? occupancyRate;
+@override final  dynamic tableId;
+@override final  dynamic tableNumber;
+@override final  dynamic seatType;
+@override final  dynamic seatCapacity;
+@override final  dynamic isGloballyAvailable;
+@override final  dynamic totalSeats;
+@override final  dynamic availableSeats;
+@override final  dynamic occupiedSeats;
+@override final  dynamic occupancyRate;
  final  List<AvailabilitySeat>? _seats;
 @override List<AvailabilitySeat>? get seats {
   final value = _seats;
@@ -1424,12 +1424,12 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AvailabilityTable&&(identical(other.tableId, tableId) || other.tableId == tableId)&&(identical(other.tableNumber, tableNumber) || other.tableNumber == tableNumber)&&(identical(other.seatType, seatType) || other.seatType == seatType)&&(identical(other.seatCapacity, seatCapacity) || other.seatCapacity == seatCapacity)&&(identical(other.isGloballyAvailable, isGloballyAvailable) || other.isGloballyAvailable == isGloballyAvailable)&&(identical(other.totalSeats, totalSeats) || other.totalSeats == totalSeats)&&(identical(other.availableSeats, availableSeats) || other.availableSeats == availableSeats)&&(identical(other.occupiedSeats, occupiedSeats) || other.occupiedSeats == occupiedSeats)&&(identical(other.occupancyRate, occupancyRate) || other.occupancyRate == occupancyRate)&&const DeepCollectionEquality().equals(other._seats, _seats));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AvailabilityTable&&const DeepCollectionEquality().equals(other.tableId, tableId)&&const DeepCollectionEquality().equals(other.tableNumber, tableNumber)&&const DeepCollectionEquality().equals(other.seatType, seatType)&&const DeepCollectionEquality().equals(other.seatCapacity, seatCapacity)&&const DeepCollectionEquality().equals(other.isGloballyAvailable, isGloballyAvailable)&&const DeepCollectionEquality().equals(other.totalSeats, totalSeats)&&const DeepCollectionEquality().equals(other.availableSeats, availableSeats)&&const DeepCollectionEquality().equals(other.occupiedSeats, occupiedSeats)&&const DeepCollectionEquality().equals(other.occupancyRate, occupancyRate)&&const DeepCollectionEquality().equals(other._seats, _seats));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,tableId,tableNumber,seatType,seatCapacity,isGloballyAvailable,totalSeats,availableSeats,occupiedSeats,occupancyRate,const DeepCollectionEquality().hash(_seats));
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(tableId),const DeepCollectionEquality().hash(tableNumber),const DeepCollectionEquality().hash(seatType),const DeepCollectionEquality().hash(seatCapacity),const DeepCollectionEquality().hash(isGloballyAvailable),const DeepCollectionEquality().hash(totalSeats),const DeepCollectionEquality().hash(availableSeats),const DeepCollectionEquality().hash(occupiedSeats),const DeepCollectionEquality().hash(occupancyRate),const DeepCollectionEquality().hash(_seats));
 
 @override
 String toString() {
@@ -1444,7 +1444,7 @@ abstract mixin class _$AvailabilityTableCopyWith<$Res> implements $AvailabilityT
   factory _$AvailabilityTableCopyWith(_AvailabilityTable value, $Res Function(_AvailabilityTable) _then) = __$AvailabilityTableCopyWithImpl;
 @override @useResult
 $Res call({
- String? tableId, String? tableNumber, String? seatType, int? seatCapacity, bool? isGloballyAvailable, int? totalSeats, int? availableSeats, int? occupiedSeats, String? occupancyRate, List<AvailabilitySeat>? seats
+ dynamic tableId, dynamic tableNumber, dynamic seatType, dynamic seatCapacity, dynamic isGloballyAvailable, dynamic totalSeats, dynamic availableSeats, dynamic occupiedSeats, dynamic occupancyRate, List<AvailabilitySeat>? seats
 });
 
 
@@ -1464,15 +1464,15 @@ class __$AvailabilityTableCopyWithImpl<$Res>
 @override @pragma('vm:prefer-inline') $Res call({Object? tableId = freezed,Object? tableNumber = freezed,Object? seatType = freezed,Object? seatCapacity = freezed,Object? isGloballyAvailable = freezed,Object? totalSeats = freezed,Object? availableSeats = freezed,Object? occupiedSeats = freezed,Object? occupancyRate = freezed,Object? seats = freezed,}) {
   return _then(_AvailabilityTable(
 tableId: freezed == tableId ? _self.tableId : tableId // ignore: cast_nullable_to_non_nullable
-as String?,tableNumber: freezed == tableNumber ? _self.tableNumber : tableNumber // ignore: cast_nullable_to_non_nullable
-as String?,seatType: freezed == seatType ? _self.seatType : seatType // ignore: cast_nullable_to_non_nullable
-as String?,seatCapacity: freezed == seatCapacity ? _self.seatCapacity : seatCapacity // ignore: cast_nullable_to_non_nullable
-as int?,isGloballyAvailable: freezed == isGloballyAvailable ? _self.isGloballyAvailable : isGloballyAvailable // ignore: cast_nullable_to_non_nullable
-as bool?,totalSeats: freezed == totalSeats ? _self.totalSeats : totalSeats // ignore: cast_nullable_to_non_nullable
-as int?,availableSeats: freezed == availableSeats ? _self.availableSeats : availableSeats // ignore: cast_nullable_to_non_nullable
-as int?,occupiedSeats: freezed == occupiedSeats ? _self.occupiedSeats : occupiedSeats // ignore: cast_nullable_to_non_nullable
-as int?,occupancyRate: freezed == occupancyRate ? _self.occupancyRate : occupancyRate // ignore: cast_nullable_to_non_nullable
-as String?,seats: freezed == seats ? _self._seats : seats // ignore: cast_nullable_to_non_nullable
+as dynamic,tableNumber: freezed == tableNumber ? _self.tableNumber : tableNumber // ignore: cast_nullable_to_non_nullable
+as dynamic,seatType: freezed == seatType ? _self.seatType : seatType // ignore: cast_nullable_to_non_nullable
+as dynamic,seatCapacity: freezed == seatCapacity ? _self.seatCapacity : seatCapacity // ignore: cast_nullable_to_non_nullable
+as dynamic,isGloballyAvailable: freezed == isGloballyAvailable ? _self.isGloballyAvailable : isGloballyAvailable // ignore: cast_nullable_to_non_nullable
+as dynamic,totalSeats: freezed == totalSeats ? _self.totalSeats : totalSeats // ignore: cast_nullable_to_non_nullable
+as dynamic,availableSeats: freezed == availableSeats ? _self.availableSeats : availableSeats // ignore: cast_nullable_to_non_nullable
+as dynamic,occupiedSeats: freezed == occupiedSeats ? _self.occupiedSeats : occupiedSeats // ignore: cast_nullable_to_non_nullable
+as dynamic,occupancyRate: freezed == occupancyRate ? _self.occupancyRate : occupancyRate // ignore: cast_nullable_to_non_nullable
+as dynamic,seats: freezed == seats ? _self._seats : seats // ignore: cast_nullable_to_non_nullable
 as List<AvailabilitySeat>?,
   ));
 }
@@ -1484,7 +1484,7 @@ as List<AvailabilitySeat>?,
 /// @nodoc
 mixin _$AvailabilitySeat {
 
- String? get seatId; String? get seatNumber; String? get seatType; AvailabilityCharges? get charges; bool? get isGloballyAvailable; bool? get isAvailable; List<dynamic>? get bookedSlots; List<AvailableSlot>? get availableSlots; dynamic get bookedHours; dynamic get availableHours; String? get occupancyPercentage;
+ dynamic get seatId; dynamic get seatNumber; dynamic get seatType; AvailabilityCharges? get charges; dynamic get isGloballyAvailable; dynamic get isAvailable; List<dynamic>? get bookedSlots; List<AvailableSlot>? get availableSlots; dynamic get bookedHours; dynamic get availableHours; dynamic get occupancyPercentage;
 /// Create a copy of AvailabilitySeat
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1497,12 +1497,12 @@ $AvailabilitySeatCopyWith<AvailabilitySeat> get copyWith => _$AvailabilitySeatCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AvailabilitySeat&&(identical(other.seatId, seatId) || other.seatId == seatId)&&(identical(other.seatNumber, seatNumber) || other.seatNumber == seatNumber)&&(identical(other.seatType, seatType) || other.seatType == seatType)&&(identical(other.charges, charges) || other.charges == charges)&&(identical(other.isGloballyAvailable, isGloballyAvailable) || other.isGloballyAvailable == isGloballyAvailable)&&(identical(other.isAvailable, isAvailable) || other.isAvailable == isAvailable)&&const DeepCollectionEquality().equals(other.bookedSlots, bookedSlots)&&const DeepCollectionEquality().equals(other.availableSlots, availableSlots)&&const DeepCollectionEquality().equals(other.bookedHours, bookedHours)&&const DeepCollectionEquality().equals(other.availableHours, availableHours)&&(identical(other.occupancyPercentage, occupancyPercentage) || other.occupancyPercentage == occupancyPercentage));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AvailabilitySeat&&const DeepCollectionEquality().equals(other.seatId, seatId)&&const DeepCollectionEquality().equals(other.seatNumber, seatNumber)&&const DeepCollectionEquality().equals(other.seatType, seatType)&&(identical(other.charges, charges) || other.charges == charges)&&const DeepCollectionEquality().equals(other.isGloballyAvailable, isGloballyAvailable)&&const DeepCollectionEquality().equals(other.isAvailable, isAvailable)&&const DeepCollectionEquality().equals(other.bookedSlots, bookedSlots)&&const DeepCollectionEquality().equals(other.availableSlots, availableSlots)&&const DeepCollectionEquality().equals(other.bookedHours, bookedHours)&&const DeepCollectionEquality().equals(other.availableHours, availableHours)&&const DeepCollectionEquality().equals(other.occupancyPercentage, occupancyPercentage));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,seatId,seatNumber,seatType,charges,isGloballyAvailable,isAvailable,const DeepCollectionEquality().hash(bookedSlots),const DeepCollectionEquality().hash(availableSlots),const DeepCollectionEquality().hash(bookedHours),const DeepCollectionEquality().hash(availableHours),occupancyPercentage);
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(seatId),const DeepCollectionEquality().hash(seatNumber),const DeepCollectionEquality().hash(seatType),charges,const DeepCollectionEquality().hash(isGloballyAvailable),const DeepCollectionEquality().hash(isAvailable),const DeepCollectionEquality().hash(bookedSlots),const DeepCollectionEquality().hash(availableSlots),const DeepCollectionEquality().hash(bookedHours),const DeepCollectionEquality().hash(availableHours),const DeepCollectionEquality().hash(occupancyPercentage));
 
 @override
 String toString() {
@@ -1517,7 +1517,7 @@ abstract mixin class $AvailabilitySeatCopyWith<$Res>  {
   factory $AvailabilitySeatCopyWith(AvailabilitySeat value, $Res Function(AvailabilitySeat) _then) = _$AvailabilitySeatCopyWithImpl;
 @useResult
 $Res call({
- String? seatId, String? seatNumber, String? seatType, AvailabilityCharges? charges, bool? isGloballyAvailable, bool? isAvailable, List<dynamic>? bookedSlots, List<AvailableSlot>? availableSlots, dynamic bookedHours, dynamic availableHours, String? occupancyPercentage
+ dynamic seatId, dynamic seatNumber, dynamic seatType, AvailabilityCharges? charges, dynamic isGloballyAvailable, dynamic isAvailable, List<dynamic>? bookedSlots, List<AvailableSlot>? availableSlots, dynamic bookedHours, dynamic availableHours, dynamic occupancyPercentage
 });
 
 
@@ -1537,17 +1537,17 @@ class _$AvailabilitySeatCopyWithImpl<$Res>
 @pragma('vm:prefer-inline') @override $Res call({Object? seatId = freezed,Object? seatNumber = freezed,Object? seatType = freezed,Object? charges = freezed,Object? isGloballyAvailable = freezed,Object? isAvailable = freezed,Object? bookedSlots = freezed,Object? availableSlots = freezed,Object? bookedHours = freezed,Object? availableHours = freezed,Object? occupancyPercentage = freezed,}) {
   return _then(_self.copyWith(
 seatId: freezed == seatId ? _self.seatId : seatId // ignore: cast_nullable_to_non_nullable
-as String?,seatNumber: freezed == seatNumber ? _self.seatNumber : seatNumber // ignore: cast_nullable_to_non_nullable
-as String?,seatType: freezed == seatType ? _self.seatType : seatType // ignore: cast_nullable_to_non_nullable
-as String?,charges: freezed == charges ? _self.charges : charges // ignore: cast_nullable_to_non_nullable
+as dynamic,seatNumber: freezed == seatNumber ? _self.seatNumber : seatNumber // ignore: cast_nullable_to_non_nullable
+as dynamic,seatType: freezed == seatType ? _self.seatType : seatType // ignore: cast_nullable_to_non_nullable
+as dynamic,charges: freezed == charges ? _self.charges : charges // ignore: cast_nullable_to_non_nullable
 as AvailabilityCharges?,isGloballyAvailable: freezed == isGloballyAvailable ? _self.isGloballyAvailable : isGloballyAvailable // ignore: cast_nullable_to_non_nullable
-as bool?,isAvailable: freezed == isAvailable ? _self.isAvailable : isAvailable // ignore: cast_nullable_to_non_nullable
-as bool?,bookedSlots: freezed == bookedSlots ? _self.bookedSlots : bookedSlots // ignore: cast_nullable_to_non_nullable
+as dynamic,isAvailable: freezed == isAvailable ? _self.isAvailable : isAvailable // ignore: cast_nullable_to_non_nullable
+as dynamic,bookedSlots: freezed == bookedSlots ? _self.bookedSlots : bookedSlots // ignore: cast_nullable_to_non_nullable
 as List<dynamic>?,availableSlots: freezed == availableSlots ? _self.availableSlots : availableSlots // ignore: cast_nullable_to_non_nullable
 as List<AvailableSlot>?,bookedHours: freezed == bookedHours ? _self.bookedHours : bookedHours // ignore: cast_nullable_to_non_nullable
 as dynamic,availableHours: freezed == availableHours ? _self.availableHours : availableHours // ignore: cast_nullable_to_non_nullable
 as dynamic,occupancyPercentage: freezed == occupancyPercentage ? _self.occupancyPercentage : occupancyPercentage // ignore: cast_nullable_to_non_nullable
-as String?,
+as dynamic,
   ));
 }
 /// Create a copy of AvailabilitySeat
@@ -1644,7 +1644,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? seatId,  String? seatNumber,  String? seatType,  AvailabilityCharges? charges,  bool? isGloballyAvailable,  bool? isAvailable,  List<dynamic>? bookedSlots,  List<AvailableSlot>? availableSlots,  dynamic bookedHours,  dynamic availableHours,  String? occupancyPercentage)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( dynamic seatId,  dynamic seatNumber,  dynamic seatType,  AvailabilityCharges? charges,  dynamic isGloballyAvailable,  dynamic isAvailable,  List<dynamic>? bookedSlots,  List<AvailableSlot>? availableSlots,  dynamic bookedHours,  dynamic availableHours,  dynamic occupancyPercentage)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _AvailabilitySeat() when $default != null:
 return $default(_that.seatId,_that.seatNumber,_that.seatType,_that.charges,_that.isGloballyAvailable,_that.isAvailable,_that.bookedSlots,_that.availableSlots,_that.bookedHours,_that.availableHours,_that.occupancyPercentage);case _:
@@ -1665,7 +1665,7 @@ return $default(_that.seatId,_that.seatNumber,_that.seatType,_that.charges,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? seatId,  String? seatNumber,  String? seatType,  AvailabilityCharges? charges,  bool? isGloballyAvailable,  bool? isAvailable,  List<dynamic>? bookedSlots,  List<AvailableSlot>? availableSlots,  dynamic bookedHours,  dynamic availableHours,  String? occupancyPercentage)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( dynamic seatId,  dynamic seatNumber,  dynamic seatType,  AvailabilityCharges? charges,  dynamic isGloballyAvailable,  dynamic isAvailable,  List<dynamic>? bookedSlots,  List<AvailableSlot>? availableSlots,  dynamic bookedHours,  dynamic availableHours,  dynamic occupancyPercentage)  $default,) {final _that = this;
 switch (_that) {
 case _AvailabilitySeat():
 return $default(_that.seatId,_that.seatNumber,_that.seatType,_that.charges,_that.isGloballyAvailable,_that.isAvailable,_that.bookedSlots,_that.availableSlots,_that.bookedHours,_that.availableHours,_that.occupancyPercentage);case _:
@@ -1685,7 +1685,7 @@ return $default(_that.seatId,_that.seatNumber,_that.seatType,_that.charges,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? seatId,  String? seatNumber,  String? seatType,  AvailabilityCharges? charges,  bool? isGloballyAvailable,  bool? isAvailable,  List<dynamic>? bookedSlots,  List<AvailableSlot>? availableSlots,  dynamic bookedHours,  dynamic availableHours,  String? occupancyPercentage)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( dynamic seatId,  dynamic seatNumber,  dynamic seatType,  AvailabilityCharges? charges,  dynamic isGloballyAvailable,  dynamic isAvailable,  List<dynamic>? bookedSlots,  List<AvailableSlot>? availableSlots,  dynamic bookedHours,  dynamic availableHours,  dynamic occupancyPercentage)?  $default,) {final _that = this;
 switch (_that) {
 case _AvailabilitySeat() when $default != null:
 return $default(_that.seatId,_that.seatNumber,_that.seatType,_that.charges,_that.isGloballyAvailable,_that.isAvailable,_that.bookedSlots,_that.availableSlots,_that.bookedHours,_that.availableHours,_that.occupancyPercentage);case _:
@@ -1703,12 +1703,12 @@ class _AvailabilitySeat implements AvailabilitySeat {
   const _AvailabilitySeat({this.seatId, this.seatNumber, this.seatType, this.charges, this.isGloballyAvailable, this.isAvailable, final  List<dynamic>? bookedSlots, final  List<AvailableSlot>? availableSlots, this.bookedHours, this.availableHours, this.occupancyPercentage}): _bookedSlots = bookedSlots,_availableSlots = availableSlots;
   factory _AvailabilitySeat.fromJson(Map<String, dynamic> json) => _$AvailabilitySeatFromJson(json);
 
-@override final  String? seatId;
-@override final  String? seatNumber;
-@override final  String? seatType;
+@override final  dynamic seatId;
+@override final  dynamic seatNumber;
+@override final  dynamic seatType;
 @override final  AvailabilityCharges? charges;
-@override final  bool? isGloballyAvailable;
-@override final  bool? isAvailable;
+@override final  dynamic isGloballyAvailable;
+@override final  dynamic isAvailable;
  final  List<dynamic>? _bookedSlots;
 @override List<dynamic>? get bookedSlots {
   final value = _bookedSlots;
@@ -1729,7 +1729,7 @@ class _AvailabilitySeat implements AvailabilitySeat {
 
 @override final  dynamic bookedHours;
 @override final  dynamic availableHours;
-@override final  String? occupancyPercentage;
+@override final  dynamic occupancyPercentage;
 
 /// Create a copy of AvailabilitySeat
 /// with the given fields replaced by the non-null parameter values.
@@ -1744,12 +1744,12 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AvailabilitySeat&&(identical(other.seatId, seatId) || other.seatId == seatId)&&(identical(other.seatNumber, seatNumber) || other.seatNumber == seatNumber)&&(identical(other.seatType, seatType) || other.seatType == seatType)&&(identical(other.charges, charges) || other.charges == charges)&&(identical(other.isGloballyAvailable, isGloballyAvailable) || other.isGloballyAvailable == isGloballyAvailable)&&(identical(other.isAvailable, isAvailable) || other.isAvailable == isAvailable)&&const DeepCollectionEquality().equals(other._bookedSlots, _bookedSlots)&&const DeepCollectionEquality().equals(other._availableSlots, _availableSlots)&&const DeepCollectionEquality().equals(other.bookedHours, bookedHours)&&const DeepCollectionEquality().equals(other.availableHours, availableHours)&&(identical(other.occupancyPercentage, occupancyPercentage) || other.occupancyPercentage == occupancyPercentage));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AvailabilitySeat&&const DeepCollectionEquality().equals(other.seatId, seatId)&&const DeepCollectionEquality().equals(other.seatNumber, seatNumber)&&const DeepCollectionEquality().equals(other.seatType, seatType)&&(identical(other.charges, charges) || other.charges == charges)&&const DeepCollectionEquality().equals(other.isGloballyAvailable, isGloballyAvailable)&&const DeepCollectionEquality().equals(other.isAvailable, isAvailable)&&const DeepCollectionEquality().equals(other._bookedSlots, _bookedSlots)&&const DeepCollectionEquality().equals(other._availableSlots, _availableSlots)&&const DeepCollectionEquality().equals(other.bookedHours, bookedHours)&&const DeepCollectionEquality().equals(other.availableHours, availableHours)&&const DeepCollectionEquality().equals(other.occupancyPercentage, occupancyPercentage));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,seatId,seatNumber,seatType,charges,isGloballyAvailable,isAvailable,const DeepCollectionEquality().hash(_bookedSlots),const DeepCollectionEquality().hash(_availableSlots),const DeepCollectionEquality().hash(bookedHours),const DeepCollectionEquality().hash(availableHours),occupancyPercentage);
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(seatId),const DeepCollectionEquality().hash(seatNumber),const DeepCollectionEquality().hash(seatType),charges,const DeepCollectionEquality().hash(isGloballyAvailable),const DeepCollectionEquality().hash(isAvailable),const DeepCollectionEquality().hash(_bookedSlots),const DeepCollectionEquality().hash(_availableSlots),const DeepCollectionEquality().hash(bookedHours),const DeepCollectionEquality().hash(availableHours),const DeepCollectionEquality().hash(occupancyPercentage));
 
 @override
 String toString() {
@@ -1764,7 +1764,7 @@ abstract mixin class _$AvailabilitySeatCopyWith<$Res> implements $AvailabilitySe
   factory _$AvailabilitySeatCopyWith(_AvailabilitySeat value, $Res Function(_AvailabilitySeat) _then) = __$AvailabilitySeatCopyWithImpl;
 @override @useResult
 $Res call({
- String? seatId, String? seatNumber, String? seatType, AvailabilityCharges? charges, bool? isGloballyAvailable, bool? isAvailable, List<dynamic>? bookedSlots, List<AvailableSlot>? availableSlots, dynamic bookedHours, dynamic availableHours, String? occupancyPercentage
+ dynamic seatId, dynamic seatNumber, dynamic seatType, AvailabilityCharges? charges, dynamic isGloballyAvailable, dynamic isAvailable, List<dynamic>? bookedSlots, List<AvailableSlot>? availableSlots, dynamic bookedHours, dynamic availableHours, dynamic occupancyPercentage
 });
 
 
@@ -1784,17 +1784,17 @@ class __$AvailabilitySeatCopyWithImpl<$Res>
 @override @pragma('vm:prefer-inline') $Res call({Object? seatId = freezed,Object? seatNumber = freezed,Object? seatType = freezed,Object? charges = freezed,Object? isGloballyAvailable = freezed,Object? isAvailable = freezed,Object? bookedSlots = freezed,Object? availableSlots = freezed,Object? bookedHours = freezed,Object? availableHours = freezed,Object? occupancyPercentage = freezed,}) {
   return _then(_AvailabilitySeat(
 seatId: freezed == seatId ? _self.seatId : seatId // ignore: cast_nullable_to_non_nullable
-as String?,seatNumber: freezed == seatNumber ? _self.seatNumber : seatNumber // ignore: cast_nullable_to_non_nullable
-as String?,seatType: freezed == seatType ? _self.seatType : seatType // ignore: cast_nullable_to_non_nullable
-as String?,charges: freezed == charges ? _self.charges : charges // ignore: cast_nullable_to_non_nullable
+as dynamic,seatNumber: freezed == seatNumber ? _self.seatNumber : seatNumber // ignore: cast_nullable_to_non_nullable
+as dynamic,seatType: freezed == seatType ? _self.seatType : seatType // ignore: cast_nullable_to_non_nullable
+as dynamic,charges: freezed == charges ? _self.charges : charges // ignore: cast_nullable_to_non_nullable
 as AvailabilityCharges?,isGloballyAvailable: freezed == isGloballyAvailable ? _self.isGloballyAvailable : isGloballyAvailable // ignore: cast_nullable_to_non_nullable
-as bool?,isAvailable: freezed == isAvailable ? _self.isAvailable : isAvailable // ignore: cast_nullable_to_non_nullable
-as bool?,bookedSlots: freezed == bookedSlots ? _self._bookedSlots : bookedSlots // ignore: cast_nullable_to_non_nullable
+as dynamic,isAvailable: freezed == isAvailable ? _self.isAvailable : isAvailable // ignore: cast_nullable_to_non_nullable
+as dynamic,bookedSlots: freezed == bookedSlots ? _self._bookedSlots : bookedSlots // ignore: cast_nullable_to_non_nullable
 as List<dynamic>?,availableSlots: freezed == availableSlots ? _self._availableSlots : availableSlots // ignore: cast_nullable_to_non_nullable
 as List<AvailableSlot>?,bookedHours: freezed == bookedHours ? _self.bookedHours : bookedHours // ignore: cast_nullable_to_non_nullable
 as dynamic,availableHours: freezed == availableHours ? _self.availableHours : availableHours // ignore: cast_nullable_to_non_nullable
 as dynamic,occupancyPercentage: freezed == occupancyPercentage ? _self.occupancyPercentage : occupancyPercentage // ignore: cast_nullable_to_non_nullable
-as String?,
+as dynamic,
   ));
 }
 
@@ -1817,7 +1817,7 @@ $AvailabilityChargesCopyWith<$Res>? get charges {
 /// @nodoc
 mixin _$AvailabilityCharges {
 
- int? get perHour;@JsonKey(name: '_id') String? get id; String? get createdAt; String? get updatedAt;
+ dynamic get perHour;@JsonKey(name: '_id') String? get id; dynamic get createdAt; dynamic get updatedAt;
 /// Create a copy of AvailabilityCharges
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1830,12 +1830,12 @@ $AvailabilityChargesCopyWith<AvailabilityCharges> get copyWith => _$Availability
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AvailabilityCharges&&(identical(other.perHour, perHour) || other.perHour == perHour)&&(identical(other.id, id) || other.id == id)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AvailabilityCharges&&const DeepCollectionEquality().equals(other.perHour, perHour)&&(identical(other.id, id) || other.id == id)&&const DeepCollectionEquality().equals(other.createdAt, createdAt)&&const DeepCollectionEquality().equals(other.updatedAt, updatedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,perHour,id,createdAt,updatedAt);
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(perHour),id,const DeepCollectionEquality().hash(createdAt),const DeepCollectionEquality().hash(updatedAt));
 
 @override
 String toString() {
@@ -1850,7 +1850,7 @@ abstract mixin class $AvailabilityChargesCopyWith<$Res>  {
   factory $AvailabilityChargesCopyWith(AvailabilityCharges value, $Res Function(AvailabilityCharges) _then) = _$AvailabilityChargesCopyWithImpl;
 @useResult
 $Res call({
- int? perHour,@JsonKey(name: '_id') String? id, String? createdAt, String? updatedAt
+ dynamic perHour,@JsonKey(name: '_id') String? id, dynamic createdAt, dynamic updatedAt
 });
 
 
@@ -1870,10 +1870,10 @@ class _$AvailabilityChargesCopyWithImpl<$Res>
 @pragma('vm:prefer-inline') @override $Res call({Object? perHour = freezed,Object? id = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,}) {
   return _then(_self.copyWith(
 perHour: freezed == perHour ? _self.perHour : perHour // ignore: cast_nullable_to_non_nullable
-as int?,id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as dynamic,id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String?,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
-as String?,updatedAt: freezed == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
-as String?,
+as dynamic,updatedAt: freezed == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
+as dynamic,
   ));
 }
 
@@ -1958,7 +1958,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int? perHour, @JsonKey(name: '_id')  String? id,  String? createdAt,  String? updatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( dynamic perHour, @JsonKey(name: '_id')  String? id,  dynamic createdAt,  dynamic updatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _AvailabilityCharges() when $default != null:
 return $default(_that.perHour,_that.id,_that.createdAt,_that.updatedAt);case _:
@@ -1979,7 +1979,7 @@ return $default(_that.perHour,_that.id,_that.createdAt,_that.updatedAt);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int? perHour, @JsonKey(name: '_id')  String? id,  String? createdAt,  String? updatedAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( dynamic perHour, @JsonKey(name: '_id')  String? id,  dynamic createdAt,  dynamic updatedAt)  $default,) {final _that = this;
 switch (_that) {
 case _AvailabilityCharges():
 return $default(_that.perHour,_that.id,_that.createdAt,_that.updatedAt);case _:
@@ -1999,7 +1999,7 @@ return $default(_that.perHour,_that.id,_that.createdAt,_that.updatedAt);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int? perHour, @JsonKey(name: '_id')  String? id,  String? createdAt,  String? updatedAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( dynamic perHour, @JsonKey(name: '_id')  String? id,  dynamic createdAt,  dynamic updatedAt)?  $default,) {final _that = this;
 switch (_that) {
 case _AvailabilityCharges() when $default != null:
 return $default(_that.perHour,_that.id,_that.createdAt,_that.updatedAt);case _:
@@ -2017,10 +2017,10 @@ class _AvailabilityCharges implements AvailabilityCharges {
   const _AvailabilityCharges({this.perHour, @JsonKey(name: '_id') this.id, this.createdAt, this.updatedAt});
   factory _AvailabilityCharges.fromJson(Map<String, dynamic> json) => _$AvailabilityChargesFromJson(json);
 
-@override final  int? perHour;
+@override final  dynamic perHour;
 @override@JsonKey(name: '_id') final  String? id;
-@override final  String? createdAt;
-@override final  String? updatedAt;
+@override final  dynamic createdAt;
+@override final  dynamic updatedAt;
 
 /// Create a copy of AvailabilityCharges
 /// with the given fields replaced by the non-null parameter values.
@@ -2035,12 +2035,12 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AvailabilityCharges&&(identical(other.perHour, perHour) || other.perHour == perHour)&&(identical(other.id, id) || other.id == id)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AvailabilityCharges&&const DeepCollectionEquality().equals(other.perHour, perHour)&&(identical(other.id, id) || other.id == id)&&const DeepCollectionEquality().equals(other.createdAt, createdAt)&&const DeepCollectionEquality().equals(other.updatedAt, updatedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,perHour,id,createdAt,updatedAt);
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(perHour),id,const DeepCollectionEquality().hash(createdAt),const DeepCollectionEquality().hash(updatedAt));
 
 @override
 String toString() {
@@ -2055,7 +2055,7 @@ abstract mixin class _$AvailabilityChargesCopyWith<$Res> implements $Availabilit
   factory _$AvailabilityChargesCopyWith(_AvailabilityCharges value, $Res Function(_AvailabilityCharges) _then) = __$AvailabilityChargesCopyWithImpl;
 @override @useResult
 $Res call({
- int? perHour,@JsonKey(name: '_id') String? id, String? createdAt, String? updatedAt
+ dynamic perHour,@JsonKey(name: '_id') String? id, dynamic createdAt, dynamic updatedAt
 });
 
 
@@ -2075,10 +2075,10 @@ class __$AvailabilityChargesCopyWithImpl<$Res>
 @override @pragma('vm:prefer-inline') $Res call({Object? perHour = freezed,Object? id = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,}) {
   return _then(_AvailabilityCharges(
 perHour: freezed == perHour ? _self.perHour : perHour // ignore: cast_nullable_to_non_nullable
-as int?,id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as dynamic,id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String?,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
-as String?,updatedAt: freezed == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
-as String?,
+as dynamic,updatedAt: freezed == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
+as dynamic,
   ));
 }
 
@@ -2089,7 +2089,7 @@ as String?,
 /// @nodoc
 mixin _$AvailableSlot {
 
- String? get start; String? get end; String? get startFormatted; String? get endFormatted; dynamic get durationHours;
+ dynamic get start; dynamic get end; dynamic get startFormatted; dynamic get endFormatted; dynamic get durationHours;
 /// Create a copy of AvailableSlot
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -2102,12 +2102,12 @@ $AvailableSlotCopyWith<AvailableSlot> get copyWith => _$AvailableSlotCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AvailableSlot&&(identical(other.start, start) || other.start == start)&&(identical(other.end, end) || other.end == end)&&(identical(other.startFormatted, startFormatted) || other.startFormatted == startFormatted)&&(identical(other.endFormatted, endFormatted) || other.endFormatted == endFormatted)&&const DeepCollectionEquality().equals(other.durationHours, durationHours));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AvailableSlot&&const DeepCollectionEquality().equals(other.start, start)&&const DeepCollectionEquality().equals(other.end, end)&&const DeepCollectionEquality().equals(other.startFormatted, startFormatted)&&const DeepCollectionEquality().equals(other.endFormatted, endFormatted)&&const DeepCollectionEquality().equals(other.durationHours, durationHours));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,start,end,startFormatted,endFormatted,const DeepCollectionEquality().hash(durationHours));
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(start),const DeepCollectionEquality().hash(end),const DeepCollectionEquality().hash(startFormatted),const DeepCollectionEquality().hash(endFormatted),const DeepCollectionEquality().hash(durationHours));
 
 @override
 String toString() {
@@ -2122,7 +2122,7 @@ abstract mixin class $AvailableSlotCopyWith<$Res>  {
   factory $AvailableSlotCopyWith(AvailableSlot value, $Res Function(AvailableSlot) _then) = _$AvailableSlotCopyWithImpl;
 @useResult
 $Res call({
- String? start, String? end, String? startFormatted, String? endFormatted, dynamic durationHours
+ dynamic start, dynamic end, dynamic startFormatted, dynamic endFormatted, dynamic durationHours
 });
 
 
@@ -2142,10 +2142,10 @@ class _$AvailableSlotCopyWithImpl<$Res>
 @pragma('vm:prefer-inline') @override $Res call({Object? start = freezed,Object? end = freezed,Object? startFormatted = freezed,Object? endFormatted = freezed,Object? durationHours = freezed,}) {
   return _then(_self.copyWith(
 start: freezed == start ? _self.start : start // ignore: cast_nullable_to_non_nullable
-as String?,end: freezed == end ? _self.end : end // ignore: cast_nullable_to_non_nullable
-as String?,startFormatted: freezed == startFormatted ? _self.startFormatted : startFormatted // ignore: cast_nullable_to_non_nullable
-as String?,endFormatted: freezed == endFormatted ? _self.endFormatted : endFormatted // ignore: cast_nullable_to_non_nullable
-as String?,durationHours: freezed == durationHours ? _self.durationHours : durationHours // ignore: cast_nullable_to_non_nullable
+as dynamic,end: freezed == end ? _self.end : end // ignore: cast_nullable_to_non_nullable
+as dynamic,startFormatted: freezed == startFormatted ? _self.startFormatted : startFormatted // ignore: cast_nullable_to_non_nullable
+as dynamic,endFormatted: freezed == endFormatted ? _self.endFormatted : endFormatted // ignore: cast_nullable_to_non_nullable
+as dynamic,durationHours: freezed == durationHours ? _self.durationHours : durationHours // ignore: cast_nullable_to_non_nullable
 as dynamic,
   ));
 }
@@ -2231,7 +2231,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? start,  String? end,  String? startFormatted,  String? endFormatted,  dynamic durationHours)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( dynamic start,  dynamic end,  dynamic startFormatted,  dynamic endFormatted,  dynamic durationHours)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _AvailableSlot() when $default != null:
 return $default(_that.start,_that.end,_that.startFormatted,_that.endFormatted,_that.durationHours);case _:
@@ -2252,7 +2252,7 @@ return $default(_that.start,_that.end,_that.startFormatted,_that.endFormatted,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? start,  String? end,  String? startFormatted,  String? endFormatted,  dynamic durationHours)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( dynamic start,  dynamic end,  dynamic startFormatted,  dynamic endFormatted,  dynamic durationHours)  $default,) {final _that = this;
 switch (_that) {
 case _AvailableSlot():
 return $default(_that.start,_that.end,_that.startFormatted,_that.endFormatted,_that.durationHours);case _:
@@ -2272,7 +2272,7 @@ return $default(_that.start,_that.end,_that.startFormatted,_that.endFormatted,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? start,  String? end,  String? startFormatted,  String? endFormatted,  dynamic durationHours)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( dynamic start,  dynamic end,  dynamic startFormatted,  dynamic endFormatted,  dynamic durationHours)?  $default,) {final _that = this;
 switch (_that) {
 case _AvailableSlot() when $default != null:
 return $default(_that.start,_that.end,_that.startFormatted,_that.endFormatted,_that.durationHours);case _:
@@ -2290,10 +2290,10 @@ class _AvailableSlot implements AvailableSlot {
   const _AvailableSlot({this.start, this.end, this.startFormatted, this.endFormatted, this.durationHours});
   factory _AvailableSlot.fromJson(Map<String, dynamic> json) => _$AvailableSlotFromJson(json);
 
-@override final  String? start;
-@override final  String? end;
-@override final  String? startFormatted;
-@override final  String? endFormatted;
+@override final  dynamic start;
+@override final  dynamic end;
+@override final  dynamic startFormatted;
+@override final  dynamic endFormatted;
 @override final  dynamic durationHours;
 
 /// Create a copy of AvailableSlot
@@ -2309,12 +2309,12 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AvailableSlot&&(identical(other.start, start) || other.start == start)&&(identical(other.end, end) || other.end == end)&&(identical(other.startFormatted, startFormatted) || other.startFormatted == startFormatted)&&(identical(other.endFormatted, endFormatted) || other.endFormatted == endFormatted)&&const DeepCollectionEquality().equals(other.durationHours, durationHours));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AvailableSlot&&const DeepCollectionEquality().equals(other.start, start)&&const DeepCollectionEquality().equals(other.end, end)&&const DeepCollectionEquality().equals(other.startFormatted, startFormatted)&&const DeepCollectionEquality().equals(other.endFormatted, endFormatted)&&const DeepCollectionEquality().equals(other.durationHours, durationHours));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,start,end,startFormatted,endFormatted,const DeepCollectionEquality().hash(durationHours));
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(start),const DeepCollectionEquality().hash(end),const DeepCollectionEquality().hash(startFormatted),const DeepCollectionEquality().hash(endFormatted),const DeepCollectionEquality().hash(durationHours));
 
 @override
 String toString() {
@@ -2329,7 +2329,7 @@ abstract mixin class _$AvailableSlotCopyWith<$Res> implements $AvailableSlotCopy
   factory _$AvailableSlotCopyWith(_AvailableSlot value, $Res Function(_AvailableSlot) _then) = __$AvailableSlotCopyWithImpl;
 @override @useResult
 $Res call({
- String? start, String? end, String? startFormatted, String? endFormatted, dynamic durationHours
+ dynamic start, dynamic end, dynamic startFormatted, dynamic endFormatted, dynamic durationHours
 });
 
 
@@ -2349,10 +2349,10 @@ class __$AvailableSlotCopyWithImpl<$Res>
 @override @pragma('vm:prefer-inline') $Res call({Object? start = freezed,Object? end = freezed,Object? startFormatted = freezed,Object? endFormatted = freezed,Object? durationHours = freezed,}) {
   return _then(_AvailableSlot(
 start: freezed == start ? _self.start : start // ignore: cast_nullable_to_non_nullable
-as String?,end: freezed == end ? _self.end : end // ignore: cast_nullable_to_non_nullable
-as String?,startFormatted: freezed == startFormatted ? _self.startFormatted : startFormatted // ignore: cast_nullable_to_non_nullable
-as String?,endFormatted: freezed == endFormatted ? _self.endFormatted : endFormatted // ignore: cast_nullable_to_non_nullable
-as String?,durationHours: freezed == durationHours ? _self.durationHours : durationHours // ignore: cast_nullable_to_non_nullable
+as dynamic,end: freezed == end ? _self.end : end // ignore: cast_nullable_to_non_nullable
+as dynamic,startFormatted: freezed == startFormatted ? _self.startFormatted : startFormatted // ignore: cast_nullable_to_non_nullable
+as dynamic,endFormatted: freezed == endFormatted ? _self.endFormatted : endFormatted // ignore: cast_nullable_to_non_nullable
+as dynamic,durationHours: freezed == durationHours ? _self.durationHours : durationHours // ignore: cast_nullable_to_non_nullable
 as dynamic,
   ));
 }

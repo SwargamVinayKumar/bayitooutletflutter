@@ -26,15 +26,16 @@ class OverViewCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
+        color: CustomColors.secondary,
         borderRadius: BorderRadius.circular(22),
-        gradient:  LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            CustomColors.secondary.withOpacity(0.7),
-            CustomColors.secondary,
-          ],
-        ),
+        // gradient:  LinearGradient(
+        //   begin: Alignment.topLeft,
+        //   end: Alignment.bottomRight,
+        //   colors: [
+        //     CustomColors.secondary.withOpacity(0.7),
+        //     CustomColors.secondary,
+        //   ],
+        // ),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(.12),

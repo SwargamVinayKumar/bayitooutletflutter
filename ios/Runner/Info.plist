@@ -74,5 +74,7 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>GMSApiKey</key>
+	<string>AIzaSyDf0aKkhQtwMnkHdjLEAmK7hjajE5T32cU</string>
 </dict>
 </plist>

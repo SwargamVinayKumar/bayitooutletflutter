@@ -32,10 +32,10 @@ abstract class AvailabilityCheckData with _$AvailabilityCheckData {
 @freezed
 abstract class TimeRange with _$TimeRange {
   const factory TimeRange({
-    String? start,
-    String? end,
-    String? startFormatted,
-    String? endFormatted,
+    dynamic start,
+    dynamic end,
+    dynamic startFormatted,
+    dynamic endFormatted,
   }) = _TimeRange;
 
   factory TimeRange.fromJson(Map<String, dynamic> json) =>
@@ -45,11 +45,11 @@ abstract class TimeRange with _$TimeRange {
 @freezed
 abstract class AvailabilitySummary with _$AvailabilitySummary {
   const factory AvailabilitySummary({
-    int? totalTables,
-    int? totalSeats,
-    int? availableSeats,
-    int? occupiedSeats,
-    String? overallOccupancyRate,
+    dynamic totalTables,
+    dynamic totalSeats,
+    dynamic availableSeats,
+    dynamic occupiedSeats,
+    dynamic overallOccupancyRate,
   }) = _AvailabilitySummary;
 
   factory AvailabilitySummary.fromJson(Map<String, dynamic> json) =>
@@ -59,15 +59,15 @@ abstract class AvailabilitySummary with _$AvailabilitySummary {
 @freezed
 abstract class AvailabilityTable with _$AvailabilityTable {
   const factory AvailabilityTable({
-    String? tableId,
-    String? tableNumber,
-    String? seatType,
-    int? seatCapacity,
-    bool? isGloballyAvailable,
-    int? totalSeats,
-    int? availableSeats,
-    int? occupiedSeats,
-    String? occupancyRate,
+    dynamic tableId,
+    dynamic tableNumber,
+    dynamic seatType,
+    dynamic seatCapacity,
+    dynamic isGloballyAvailable,
+    dynamic totalSeats,
+    dynamic availableSeats,
+    dynamic occupiedSeats,
+    dynamic occupancyRate,
     List<AvailabilitySeat>? seats,
   }) = _AvailabilityTable;
 
@@ -78,17 +78,17 @@ abstract class AvailabilityTable with _$AvailabilityTable {
 @freezed
 abstract class AvailabilitySeat with _$AvailabilitySeat {
   const factory AvailabilitySeat({
-    String? seatId,
-    String? seatNumber,
-    String? seatType,
+    dynamic seatId,
+    dynamic seatNumber,
+    dynamic seatType,
     AvailabilityCharges? charges,
-    bool? isGloballyAvailable,
-    bool? isAvailable,
+    dynamic isGloballyAvailable,
+    dynamic isAvailable,
     List<dynamic>? bookedSlots,
     List<AvailableSlot>? availableSlots,
     dynamic bookedHours,
     dynamic availableHours,
-    String? occupancyPercentage,
+    dynamic occupancyPercentage,
   }) = _AvailabilitySeat;
 
   factory AvailabilitySeat.fromJson(Map<String, dynamic> json) =>
@@ -98,10 +98,10 @@ abstract class AvailabilitySeat with _$AvailabilitySeat {
 @freezed
 abstract class AvailabilityCharges with _$AvailabilityCharges {
   const factory AvailabilityCharges({
-    int? perHour,
+    dynamic perHour,
     @JsonKey(name: '_id') String? id,
-    String? createdAt,
-    String? updatedAt,
+    dynamic createdAt,
+    dynamic updatedAt,
   }) = _AvailabilityCharges;
 
   factory AvailabilityCharges.fromJson(Map<String, dynamic> json) =>
@@ -111,10 +111,10 @@ abstract class AvailabilityCharges with _$AvailabilityCharges {
 @freezed
 abstract class AvailableSlot with _$AvailableSlot {
   const factory AvailableSlot({
-    String? start,
-    String? end,
-    String? startFormatted,
-    String? endFormatted,
+    dynamic start,
+    dynamic end,
+    dynamic startFormatted,
+    dynamic endFormatted,
     dynamic durationHours,
   }) = _AvailableSlot;
 

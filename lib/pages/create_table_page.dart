@@ -86,6 +86,10 @@ class _CreateTablePageState extends State<CreateTablePage> {
       "icon": Icons.deck_outlined,
     },
     {"title": "SocialMedia Table", "value": "SocialMedia", "icon": Icons.deck_outlined},
+
+
+    {"title": "Kids Table", "value": "Kids", "icon": Icons.deck_outlined},
+    {"title": "Global Guest Table", "value": "Global Guest", "icon": Icons.deck_outlined},
   ];
 
   @override
@@ -178,7 +182,7 @@ class _CreateTablePageState extends State<CreateTablePage> {
                     onTap: (){
                       tableViewModel.party99.value = !tableViewModel.party99.value;
                     },
-                    child: Container(width: 120,height: 70,decoration: BoxDecoration(borderRadius: BorderRadius.circular(20),color: tableViewModel.party99.value == true ? CustomColors.secondary : CustomColors.primary),child: Center(child: Image.asset("assets/images/PARTY99.png",width: 100,height: 50,)),))),
+                    child: Container(width: 120,height: 70,decoration: BoxDecoration(borderRadius: BorderRadius.circular(20),color: tableViewModel.party99.value == true ? CustomColors.secondary : CustomColors.primary),child: Center(child: Image.asset("assets/images/party99_tag.png",width: 100,height: 50,)),))),
                 const SizedBox(height: 12),
                 const Text(
                   "Category",

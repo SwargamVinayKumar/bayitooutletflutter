@@ -401,6 +401,9 @@ class TableViewModel extends GetxController {
         "endTime": endTime,
       };
 
+      print(body);
+      print("Request Body");
+
       if (tableId != null) body["tableId"] = tableId;
       if (seatId != null) body["seatId"] = seatId;
 

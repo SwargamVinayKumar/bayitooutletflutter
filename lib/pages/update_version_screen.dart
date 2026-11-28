@@ -118,7 +118,7 @@ class _UpdateVersionScreenState extends State<UpdateVersionScreen> {
   }
 
   final String playStoreUrl = "https://play.google.com/store/apps/details?id=com.bayito.outlet.bayitooutlet";
-  final String appStoreUrl = "https://apps.apple.com/us/search?term=Bayito";
+  final String appStoreUrl = "https://apps.apple.com/in/app/bayito-business/id6819043701";
 
   Future<void> _launchURL() async {
     final Uri url = Uri.parse(

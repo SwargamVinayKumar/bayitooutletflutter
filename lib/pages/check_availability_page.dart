@@ -130,7 +130,7 @@ class _CheckAvailabilityPageState extends State<CheckAvailabilityPage> {
                           ),
                           itemBuilder: (context, index) {
                             final table = tables[index];
-                            final isAvailable = (double.tryParse(table.occupancyRate ?? "0") ?? 0) < 100;
+                            final isAvailable = (table.occupancyRate ?? 0) < 100;
                             return AvailabilitySeatComponent(
                               seatNumber: table.tableNumber ?? "",
                               status: isAvailable ? "available" : "Reserved",

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
 class AvailabilitySeatComponent extends StatelessWidget {
-  final String seatNumber;
-  final String status;
+  final dynamic seatNumber;
+  final dynamic status;
   final VoidCallback onTap;
 
   const AvailabilitySeatComponent({
@@ -53,12 +53,15 @@ class AvailabilitySeatComponent extends StatelessWidget {
           ],
         ),
         child: Center(
-          child: Text(
-            seatNumber,
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 17,
-              fontWeight: FontWeight.bold,
+          child: Padding(
+            padding: const EdgeInsets.all(10),
+            child: Text(
+              seatNumber,
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 17,
+                fontWeight: FontWeight.bold,
+              ),
             ),
           ),
         ),
