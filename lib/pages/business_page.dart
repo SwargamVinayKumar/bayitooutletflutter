@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:bayitooutlet/pages/location_details_page.dart';
 import 'package:bayitooutlet/viewModel/auth_view_model.dart';
+import 'package:bayitooutlet/viewModel/table_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
@@ -16,6 +17,7 @@ class BusinessPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final authViewModel = Get.find<AuthViewModel>();
+    final tableViewModel = Get.put(TableViewModel());
     final ImagePicker picker = ImagePicker();
 
     return Scaffold(
@@ -107,9 +109,9 @@ class BusinessPage extends StatelessWidget {
                       const SizedBox(width: 12),
                       Expanded(
                         child: Obx(() => Text(
-                          authViewModel.selectedAmenities.isEmpty
+                          tableViewModel.selectedAmenities.isEmpty
                               ? "Select Amenities"
-                              : "${authViewModel.selectedAmenities.length} Amenities Selected",
+                              : "${tableViewModel.selectedAmenities.length} Amenities Selected",
                           style: const TextStyle(fontWeight: FontWeight.w500),
                         )),
                       ),
