@@ -60,7 +60,7 @@ class _UpdateVersionScreenState extends State<UpdateVersionScreen> {
                         const SizedBox(height: 20),
                         Text(message,textAlign: TextAlign.center,style: TextStyle(
                             fontSize: 16,
-                            color: CustomColors.primary,
+                            color: CustomColors.secondary,
                             fontWeight: FontWeight.w800,
                             fontStyle: FontStyle.normal
                         ),),
@@ -89,7 +89,7 @@ class _UpdateVersionScreenState extends State<UpdateVersionScreen> {
                                     fontSize: 25,
                                     fontWeight: FontWeight.w500,
                                     fontStyle: FontStyle.normal,
-                                    color: Colors.white
+                                    color: CustomColors.secondary
                                 ),
                               ),
                             ),
@@ -104,7 +104,7 @@ class _UpdateVersionScreenState extends State<UpdateVersionScreen> {
                 onTap: launchEmail,
                 child: Text("Contact admin for support \n bayitosupport@gmail.com",textAlign: TextAlign.center,style: TextStyle(
                     fontSize: 16,
-                    color: CustomColors.primary,
+                    color: CustomColors.secondary,
                     fontWeight: FontWeight.w800,
                     fontStyle: FontStyle.normal
                 ),),

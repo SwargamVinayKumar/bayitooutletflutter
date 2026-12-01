@@ -8,6 +8,7 @@ import 'package:bayitooutlet/pages/main_page.dart';
 import 'package:bayitooutlet/pages/sign_in_page.dart';
 import 'package:bayitooutlet/pages/splash_page.dart';
 import 'package:bayitooutlet/utils/geo_util.dart';
+import 'package:bayitooutlet/viewModel/table_view_model.dart';
 import 'package:dio/dio.dart' as dio;
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
@@ -26,9 +27,10 @@ import '../utils/snack_bar_extension.dart';
 
 class AuthViewModel extends GetxController {
   final apiProvider = Get.put(ApiProvider());
+  final tableViewModel = Get.put(TableViewModel());
   final preferenceManager = Get.put(PreferenceManager());
 
-  final selectedAmenities = <String>[].obs;
+
 
 
   final validaVersionObserver =
@@ -384,7 +386,7 @@ class AuthViewModel extends GetxController {
         ),
         gstIn: gstNumberController.text,
         fssaiId: fssaiNumberController.text,
-        amenities: selectedAmenities
+        amenities: tableViewModel.selectedAmenities.toList()
       );
 
       final response = await apiProvider.post(EndPoints.registerOutlet, request.toJson());
